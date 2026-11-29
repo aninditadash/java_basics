@@ -420,6 +420,12 @@ Metaspace is a new memory space – starting from Java 8 version - has replaced 
 
 ### **JVM Garbage Collectors**
 
+Java being a garbage-collected language, we are shielded from the burden of manually allocating and deallocating memory to applications. The whole chunk of memory allocated to a JVM process by the OS is called the heap. The JVM then breaks this heap into two groups called generations. This breakdown enables it to apply a variety of techniques for efficient memory management. The collector continuously tracks the fullness of the young generation and triggers minor collections during which live objects are moved to one of the survivor spaces and dead ones removed. If an object has survived a certain number of minor GCs, the collector moves it to the old generation. When the old space is considered full, a major GC happens and dead objects are removed from the old space.
+
+During each of these GCs, there are stop-the-world phases during which nothing else happens — the application can’t service any requests. We call this pause time.
+
+The young (Eden) generation is where newly created objects are allocated. It’s usually small (100-500MB) and also has two survivor spaces. The old generation is where older or aged objects are stored — these are typically long-lived objects. This space is much larger than the young generation.
+
 Garbage Collection tracks each and every object available in the JVM heap space, and removes the unused ones. Basically, GC works in two simple steps, known as **Mark and Sweep:** _Mark_ – this is where the garbage collector identifies which pieces of memory are in use and which aren’t.
 _Sweep_ – this step removes objects identified during the "mark" phase. **Advantages:** No manual memory allocation/deallocation handling because unused memory space is automatically handled by GC. No overhead of handling Dangling Pointer. Automatic Memory Leak management. **Disadvantages:** Since JVM has to keep track of object reference creation/deletion, this activity requires more CPU power than the original application. It may affect the performance of requests which require large memory. We have no control over the scheduling of CPU time dedicated to freeing objects that are no longer needed. Automatized memory management won't be as efficient as the proper manual memory allocation/deallocation. JVM has four types of GC implementations (commands provided to enable the specific GC implementation):
 
