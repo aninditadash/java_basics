@@ -1,3 +1,99 @@
+import java.util.Arrays;
+import java.util.List;
+
+public class StringToPrimitiveDemo {
+
+    // A custom class that overrides toString()
+    static class Person {
+        private final String name;
+        private final int age;
+
+        Person(String name, int age) {
+            this.name = name;
+            this.age = age;
+        }
+
+        @Override
+        public String toString() {
+            return "Person{name='" + name + "', age=" + age + "}";
+        }
+    }
+
+    // A class WITHOUT toString() override (shows default behavior)
+    static class Plain {
+        int value = 42;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("=== 1. Primitive -> String ===");
+        int i = 42;
+        double d = 3.14;
+        boolean b = true;
+        char c = 'A';
+
+        String si = String.valueOf(i);   // "42"
+        String sd = String.valueOf(d);   // "3.14"
+        String sb = String.valueOf(b);   // "true"
+        String sc = String.valueOf(c);   // "A"
+        System.out.println("int    -> " + si);
+        System.out.println("double -> " + sd);
+        System.out.println("bool   -> " + sb);
+        System.out.println("char   -> " + sc);
+
+        System.out.println("\n=== 2. String -> Primitive (parsing) ===");
+        String numStr = "123";
+        int parsedInt = Integer.parseInt(numStr);
+        double parsedDouble = Double.parseDouble("9.81");
+        boolean parsedBool = Boolean.parseBoolean("TRUE"); // case-insensitive
+        System.out.println("parseInt(\"123\")    = " + parsedInt);
+        System.out.println("parseDouble(\"9.81\") = " + parsedDouble);
+        System.out.println("parseBoolean(\"TRUE\") = " + parsedBool);
+
+        System.out.println("\n=== 3. Invalid parsing (NumberFormatException) ===");
+        try {
+            Integer.parseInt("12abc");
+        } catch (NumberFormatException e) {
+            System.out.println("Caught: " + e.getMessage());
+        }
+
+        System.out.println("\n=== 4. Wrapper -> Primitive (unboxing) ===");
+        Integer boxed = 100;          // autoboxing
+        int unboxed = boxed;          // auto-unboxing
+        System.out.println("Integer.intValue() = " + boxed.intValue());
+        System.out.println("unboxed int        = " + unboxed);
+
+        System.out.println("\n=== 5. Object -> String via toString() ===");
+        Person p = new Person("Alice", 30);
+        System.out.println("Concatenation:   " + p);            // implicit toString()
+        System.out.println("String.valueOf:  " + String.valueOf(p));
+        System.out.println("Explicit call:   " + p.toString());
+
+        Plain plain = new Plain();
+        System.out.println("Default toString (no override): "
+                + plain.toString().startsWith("StringToPrimitiveDemo$Plain@"));
+
+        System.out.println("\n=== 6. null handling ===");
+        Object nothing = null;
+        System.out.println("String.valueOf(null obj) = " + String.valueOf(nothing)); // "null"
+        // nothing.toString();  // would throw NullPointerException
+
+        System.out.println("\n=== 7. Object -> primitive via cast/unboxing ===");
+        Object obj = 99;              // boxed to Integer
+        int fromObj = (Integer) obj;  // cast + unboxing
+        System.out.println("(Integer) obj -> " + fromObj);
+
+        System.out.println("\n=== 8. Collections of strings to primitives ===");
+        List<String> nums = Arrays.asList("1", "2", "3");
+        int sum = 0;
+        for (String s : nums) {
+            sum += Integer.parseInt(s);
+        }
+        System.out.println("Sum of parsed strings = " + sum);
+    }
+}
+
+
 # Introduction to Java
 
 Java is a high-level, object-oriented programming language used to build web apps, mobile applications, and enterprise software systems. It is platform-independent, which means we can write code once and run it anywhere using the Java Virtual Machine (JVM) (**Write Once, Run Anywhere**). Widely used programming language and platform. A platform is an environment where we can develop and run programs written in any programming language. 
