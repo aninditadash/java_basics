@@ -166,14 +166,9 @@ _Default Constructor:_ automatically created by Java compiler if no other constr
 
 **Static Initialization Block:** block of code that is associated with a class rather than with instances and executed when the class is loaded by JVM for the first time (executed only once). Primary purpose is to intialize static variables of a class. Defined as a nameless block with static { ... } keyword. Useful when we need to perform one-time intialization for static variables or when the initialization logic is complex and cannot be accomodated within a single line. Multiple static blocks executed in order as defined in the class definition. The java command tries to load the definition of class before it executes `main()`, at this time when class is initialized, its static initializer will be executed, hence static initializer code is executed before `main()` is called. 
 
-**Anonymous Objects in Java:** are objects that are instantiated without storing their reference in a variable. They are used for one-time operations (e.g., method calls) and are discarded immediately after use.
+**Anonymous Objects in Java:** are objects that are instantiated without storing their reference in a variable. They are used for one-time operations (e.g., method calls) and are discarded immediately after use. Since there is no reference variable, we cannot reuse the object. Saves memory for short-lived tasks. Common in event handling (e.g., button clicks).
 
-- No reference variable: Cannot reuse the object.
-- Created & used instantly: Saves memory for short-lived tasks.
-- Common in event handling (e.g., button clicks).
-
-
-### **Access Modifiers**
+**Access Modifiers:**
 
 Access modifiers in Java are used to enforce the level of accessibility or visibility of the variables, classes, and methods within a class or package. There are different types of access modifiers that are used to define the accessibility in different ways.
 
@@ -335,16 +330,6 @@ https://www.geeksforgeeks.org/java/serialization-and-deserialization-in-java/
 https://www.geeksforgeeks.org/java/clone-method-in-java-2/
 https://www.geeksforgeeks.org/java/reflection-in-java/
 
----
-
-**Immutable classes, immutable collections, records, sealed classes:** 
-
-### **Java Records vs POJOs**
-
-Records are immutable by default. This means that once a record object is created, its values cannot be changed. This can be useful for representing data that should not change once it is created. POJOs, on the other hand, are mutable by default and require additional effort to make them immutable.
-
-https://www.geeksforgeeks.org/java/what-are-java-records-and-how-to-use-them-alongside-constructors-and-methods/
-
 
 ## **Java Development Environment** 
 
@@ -448,4 +433,17 @@ Generational ZGC aims to improve application performance, extending the existing
 ---
 
 **Important JVM Parameters:** 
+
+### **Core Java Questions and Answers**
+
+**Immutable classes, immutable collections, records, sealed classes:** 
+
+### **Java Records vs POJOs**
+
+Records are immutable by default. This means that once a record object is created, its values cannot be changed. This can be useful for representing data that should not change once it is created. POJOs, on the other hand, are mutable by default and require additional effort to make them immutable.
+
+https://www.geeksforgeeks.org/java/what-are-java-records-and-how-to-use-them-alongside-constructors-and-methods/
+
+
+
 
