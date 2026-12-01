@@ -166,7 +166,7 @@ _Default Constructor:_ automatically created by Java compiler if no other constr
 
 **Static Initialization Block:** block of code that is associated with a class rather than with instances and executed when the class is loaded by JVM for the first time (executed only once). Primary purpose is to intialize static variables of a class. Defined as a nameless block with static { ... } keyword. Useful when we need to perform one-time intialization for static variables or when the initialization logic is complex and cannot be accomodated within a single line. Multiple static blocks executed in order as defined in the class definition. The java command tries to load the definition of class before it executes `main()`, at this time when class is initialized, its static initializer will be executed, hence static initializer code is executed before `main()` is called. 
 
-__Anonymous Objects in Java:__ are objects that are instantiated without storing their reference in a variable. They are used for one-time operations (e.g., method calls) and are discarded immediately after use.
+**Anonymous Objects in Java:** are objects that are instantiated without storing their reference in a variable. They are used for one-time operations (e.g., method calls) and are discarded immediately after use.
 
 - No reference variable: Cannot reuse the object.
 - Created & used instantly: Saves memory for short-lived tasks.
@@ -348,7 +348,7 @@ Java Development Environment is required to compile and run Java programs on a s
 
 **Java Development Kit (JDK):** JDK provides environment and tools for developing, compiling, debugging, and executing a Java program. Core components of JDK include: JRE, Development Tools/Utilities - javac, java, javadoc, jar, etc.
 
-**Java Runtime Environment (JRE):** JRE is a bundle of software components used to run Java applications. Core components of JRE include: implementation of JVM, Classes required to run  Java programs and Property Files. We will find bootstrap classes under `jre/lib/`. This path is also known as _bootstrap classpath_ and it includes Runtime classes, Internationalization classes, Character conversion classes, etc. Bootstrap ClassLoader loads these classes when the JVM starts up.
+**Java Runtime Environment (JRE):** JRE is a bundle of software components used to run Java applications. Core components of JRE include: implementation of JVM, Classes required to run  Java programs and Property Files. We will find bootstrap classes under `jre/lib/`. This path is also known as _bootstrap classpath_ and it includes Runtime classes, Internationalization classes, Character conversion classes, etc. Bootstrap ClassLoader loads these classes when the JVM starts up. JVM is part of JRE.
 
 ### **Java Virtual Machine (JVM)**
 
