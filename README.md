@@ -203,9 +203,11 @@ In addition to access modifiers, methods have other modifiers.
 - __default:__ Only applicable to an interface.
 - __synchronized:__ This modifier manages how multiple threads will access the code in this method.
 
-**Packages in Java:** 
+**Packages in Java:** In Java, packages are used to organise classes into `namespaces`. A package is a collection of related classes, interfaces, annotations and enums grouped together into logical units, making it easier to manage and maintain code. This also provides encapsulation - hiding implementation details from other parts of the code. They provide a way to avoid naming conflicts between classes, interfaces, etc. by giving them unique names within a package.
 
 **Final Keyword in Java:** final keyword applied to a field means that the field's value can no longer be changed after initialization. Used to define constants in Java. Constants must be initialized either when they’re declared or in a constructor.
+
+**Static import in Java:** allows us to access public static fields and methods of a class directly without qualifying them with the class name.
 
 ## **Encapsulation**
 
