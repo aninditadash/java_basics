@@ -207,7 +207,21 @@ In addition to access modifiers, methods have other modifiers.
 
 **Final Keyword in Java:** final keyword applied to a field means that the field's value can no longer be changed after initialization. Used to define constants in Java. Constants must be initialized either when they’re declared or in a constructor.
 
-**Static import in Java:** allows us to access public static fields and methods of a class directly without qualifying them with the class name.
+**Static import in Java:** allows us to access public static fields and methods of a class directly without qualifying them with the class name. `import static packageName.ClassName.staticMember;` or `import static packageName.ClassName.*;`. Uses: if we frequently rely on constants or utility helpers from a single class. However, overusing static imports — especially with wildcards (.*) — makes it hard to tell which class a method or variable originally belongs to.
+
+```java
+import static java.lang.Math.PI;
+import static java.lang.Math.sqrt;
+
+public class CircleCalc {
+    public static void main(String[] args) {
+        // Used directly without 'Math.' prefix
+        double root = sqrt(16);
+        double area = PI * root * root;
+        System.out.println(area);
+    }
+}
+```
 
 ## **Encapsulation**
 
