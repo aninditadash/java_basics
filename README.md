@@ -47,7 +47,7 @@ long longIntegerNumL = 2147483648L; // Works fine
 
 ---
 
-**Non-Primitive (Reference) Data Types:** These data types do not directly store values but instead store references (memory addresses) to objects. Objects are stored on the heap memory and references to these objects (local variables referencing these objects) are stored in stack memory. 
+**Non-Primitive (Reference) Data Types:** Unlike primitive types that hold their values in the memory where the variable is allocated, references don’t hold the value of the object they refer to. A reference points to an object by storing the memory address where the object is located, these are stored in stack memory and objects are stored on the heap memory.
 
 **`null` in Java:** `null` is a reserved keyword that denotes a variable or attribute that has a type but doesn't reference any object. Essentially, `null` signifies the absence of an instance/object associated with that variable or field.
 
@@ -77,7 +77,7 @@ Object-Oriented Programming (OOPs) is a programming approach that organizes code
 
 **Instance Variables:** non-static and are declared in a class outside of any method, constructor, or block. Scope is throughout the class except static contexts. Its lifetime lasts as long as the object stays in memory - these variables are created when the object is created and destroyed when the object is destroyed. Default value is assigned when not initialized (e.g. String/Wrapper classes - null, float - 0.0f, etc). Can be initialised through constructors/instance blocks.
 
-**Static Variables:** class variables declared using static keyword and only one copy of static variable is available for a class. Its lifetime is same as that of the class, its scope is restricted by the access modifier used. When accessing a static variable through an object, compiler will show a warning message, but will replace the object name with the class name automatically. Static variables cannot be declared locally inside an instance method. Static blocks can be used to initialize static variables.
+**Static Variables:** class variables declared using static keyword and only one copy of static variable is available for a class. Its lifetime is same as that of the class, its scope is restricted by the access modifier used. When accessing a static variable through an object, compiler will show a warning message, but will replace the object name with the class name automatically. Static variables cannot be declared locally inside an instance method. Static blocks can be used to initialize static variables. Default value is assigned when not initialized.
 
 Static variables and static and instance methods are stored in `Method Area`/`Class Area` where as objects are stored in the heap memory. This part of JVM memory is shared across all threads. When a Java program is executed, JVM loads the class into memory and static variables of this class are initialized in the Method area. These variables remain in memory until the program terminates.
 
@@ -155,16 +155,24 @@ public class CharTrap {
 
 ---
 
-**Components of Java classes and objects:**  _Access Modifiers_ are used to control the visibility of the variables, methods and classes within a class or package. A class can only _extend/inherit_ another class using `extends` keyword. A class can _implement_ a list of interfaces using `implements` keyword. _Fields_ are variables defined within a class that hold the data/object state. _Constructor_ is a special method in a class with name same as class name and is automatically invoked by JVM when an object is created. _Objects_ are instances of a class that have their state represented by attributes, behaviour represented by the methods and identity represented by its name which enables it to interact with other objects. We can't create objects of an abstract class or an interface. `new` operator/bytecode instruction instantiates a class by allocating memory for a new object and returning a reference to that memory. It also invokes the constructor method. We also have _instance initializers_ and _static intializers_. If a class is marked `public`, we can use it in any package. Also, if the constructor is `public`, we can create an object from this class inside any other object. The fields are generally marked private, which means they're not accessible from the object directly, but we provide access to them through getters and setters. Fields can also be initialized using constructors during object creation.
+**Components of Java classes and objects:**  _Access Modifiers_ are used to control the visibility of the variables, methods and classes within a class or package. A class can only _extend/inherit_ another class using `extends` keyword. A class can _implement_ a list of interfaces using `implements` keyword. _Fields_ are variables defined within a class that hold the data/object state. _Constructor_ is a special method in a class with name same as class name and is automatically invoked by JVM when an object is created. _Objects_ are instances of a class that have their state represented by attributes, behaviour represented by the methods and identity represented by its name which enables it to interact with other objects. We can't create objects of an abstract class or an interface. 
+
+`new keyword is responsible for allocating memory for the new object through a constructor. A constructor is typically used to initialize instance variables representing the main properties of the created object. A class can have many constructors, as long as their parameters lists are different (overload). Every constructor that doesn’t call another constructor in the same class has a call to its parent constructor, whether it was written explicitly or inserted by the compiler through super(). An initializer is a block of code that has no associated name or data type and is placed outside of any method, constructor, or another block of code. Java offers two types of initializers, static and instance initializers.
+
+If a class is marked `public`, we can use it in any package. Also, if the constructor is `public`, we can create an object from this class inside any other object. The fields are generally marked private, which means they're not accessible from the object directly, but we provide access to them through getters and setters. Fields can also be initialized using constructors during object creation.
 
 **Constructors in Java:** They help in object creation and are invoked by JVM when an object is created. Purpose is to initialize the object's state by assigning values to the declared properties. Access level of the default constructor (generated by Java Compiler) will be same as the access level of the class and if we don't explicitly provide any constructor, compiler will add a default, no-argument constructor. A constructor in Java can not be abstract, final, static, or Synchronized. Access modifiers can be used in constructor declaration to control its access. Types of constructors: 
 _Default Constructor:_ automatically created by Java compiler if no other constructor is defined, its not created if a parameterised/no-arg constructor is defined. _Parameterized Constructor:_ A constructor with parameters. _Copy Constructor:_ used to create objects in other ways e.g., create a new object from an existing one, so we can pass another object to this constructor which will copy the data from the passed object to the newly created object.
 
-**Constructor Chaining:** `this` keyword is used in constructor chaining where we invoke one constructor from another. We must follow 3 rules when calling one constructor from another: the call to another constructor must be the first line in the constructor, a constructor cannot call itself, same constructor cannot be called more than once. To chain a superclass constructor we have to use `super` instead of `this`. `this` or `super` expression should always be the first statement.
+**Constructor Chaining and Overloading:** `this` keyword is used in constructor chaining where we invoke one constructor from another. We must follow 3 rules when calling one constructor from another: the call to another constructor must be the first line in the constructor, a constructor cannot call itself, same constructor cannot be called more than once. To chain a superclass constructor we have to use `super` instead of `this`. `this` or `super` expression should always be the first statement.
 
-**Instance Initialization Block (IIB):** a nameless { ... } block inside a class — to run instance setup code every time an object is created, before the constructor body executes. Primary purpose is to intialize instance variables of an object. Multiple initialisation blocks executed in order as defined in the class definition. Cannot have a return statement.
+**Instance Initialization Block (IIB):** nameless code block to run instance setup code every time an object is created, before the constructor body executes. Primary purpose is to intialize instance variables of an object. Multiple initialisation blocks executed in order as defined in the class definition. Cannot have a return statement.
 
-**Static Initialization Block:** block of code that is associated with a class rather than with instances and executed when the class is loaded by JVM for the first time (executed only once). Primary purpose is to intialize static variables of a class. Defined as a nameless block with static { ... } keyword. Useful when we need to perform one-time intialization for static variables or when the initialization logic is complex and cannot be accomodated within a single line. Multiple static blocks executed in order as defined in the class definition. The java command tries to load the definition of class before it executes `main()`, at this time when class is initialized, its static initializer will be executed, hence static initializer code is executed before `main()` is called. 
+**Static Initialization Block:** nameless code block associated with a class rather than with instances and executed when the class is loaded by JVM for the first time (executed only once). Primary purpose is to intialize static variables of a class. Defined as a nameless block with static { ... } keyword. Useful when we need to perform one-time intialization for static variables or when the initialization logic is complex and cannot be accomodated within a single line. Multiple static blocks executed in order as defined in the class definition. The java command tries to load the definition of class before it executes `main()`, at this time when class is initialized, its static initializer will be executed, hence static initializer code is executed before `main()` is called. 
+
+**Order of Initialization:** static variables and static initializers in order -> instance variables and instance initializers in order -> constructors.
+
+**Other Methods for Creating Objects:** Other than the `new` keyword for creating objects, we have reflection, cloning, and serialization. Reflection is a mechanism we can use to inspect classes, fields, and methods at run-time. Cloning is a way to create an exact copy of an object.
 
 **Anonymous Objects in Java:** are objects that are instantiated without storing their reference in a variable. They are used for one-time operations (e.g., method calls) and are discarded immediately after use. Since there is no reference variable, we cannot reuse the object. Saves memory for short-lived tasks. Common in event handling (e.g., button clicks).
 
@@ -194,6 +202,10 @@ In addition to access modifiers, methods have other modifiers.
 - __final:__ A method that is final cannot be overridden by subclasses.
 - __default:__ Only applicable to an interface.
 - __synchronized:__ This modifier manages how multiple threads will access the code in this method.
+
+**Packages in Java:** 
+
+**Final Keyword in Java:** final keyword applied to a field means that the field's value can no longer be changed after initialization. Used to define constants in Java. Constants must be initialized either when they’re declared or in a constructor.
 
 ## **Encapsulation**
 
@@ -251,6 +263,8 @@ __Private Methods in Interfaces (Java 9):__ Interface can now include private me
 - Interfaces can also have private static methods, which can be called from other static methods or default methods within the interface.
 
 __Why default methods added in interfaces:__ Default methods were introduced in Java 8 to address the challenge of evolving interfaces without breaking existing code that implements those interfaces. Backward Compatibility and Interface Evolution: Prior to Java 8, if a new abstract method was added to an interface, all classes that implemented that interface were required to provide an implementation for the new method. This could lead to significant refactoring, especially in large codebases with many implementing classes. Default methods allow new methods to be added to an interface with a default implementation, meaning that existing implementing classes do not need to be modified unless they specifically want to override the default behavior.
+
+**Difference between Abstraction and Encapsulation in Java:** 
 
 ## **Inheritance**
 
