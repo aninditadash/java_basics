@@ -23,10 +23,7 @@ Primitive Type Casting: `byte -> short -> char -> int -> long -> float -> double
 
 Reference (Object) Casting: Allows an object to be an instance of either a parent class (superclass) or a child class (subclass) only if the two classes are connected by inheritance (using `extends` or `implements`). Upcasting (Implicit): Converting a subclass reference to a superclass reference, happens automatically because a child class "is-a" version of the parent. Downcasting (Explicit): Converting a superclass reference back into a subclass reference, done manually. However if the object is not actually an instance of that subclass at runtime, Java throws a `ClassCastException` (always check an object's actual type using the `instanceof` operator before downcasting).
 
-**In Java, a `char` variable can be assigned a value in several ways:** 
-
-- Using a character literal.
-- Using an integer literal representing a _Unicode_ value: char takes 2 bytes (16-bit UTF encoding ), while int takes 4 bytes (32-bit). Here, we need to typecast the int to get converted to a char. Every character has its own unique code called a Unicode value, which is represented by a numeric value. Here, we convert the numerical value to its equivalent ASCII representation.
+**Assigning a`char` in Java:** Using character literal or integer literal representing a _Unicode_ value - char takes 2 bytes (16-bit UTF encoding), while int takes 4 bytes (32-bit) and we need to typecast int to char. Every character has its own unique code called a Unicode value, which is represented by a numeric value. Here, we convert the numerical value to its equivalent ASCII representation.
 - Using a Unicode escape sequence: we can directly specify the Unicode value using a `\u` escape sequence followed by four hexadecimal digits.
 
 ```java
@@ -176,22 +173,9 @@ _Default Constructor:_ automatically created by Java compiler if no other constr
 
 **Anonymous Objects in Java:** are objects that are instantiated without storing their reference in a variable. They are used for one-time operations (e.g., method calls) and are discarded immediately after use. Since there is no reference variable, we cannot reuse the object. Saves memory for short-lived tasks. Common in event handling (e.g., button clicks).
 
-**Access Modifiers:**
+**Access Modifiers:** are used to enforce the level of accessibility or visibility of the variables, classes, and methods within a class or package. Types: `public` - accessible from anywhere, inside any class or package. `private` - accessible inside class where it is declared. `protected` - accessible by classes in package and subclasses inside or outside the package. `default` - this modifier is not defined explicitly (), accessible within the same package but not outside the package (also called package-private).
 
-Access modifiers in Java are used to enforce the level of accessibility or visibility of the variables, classes, and methods within a class or package. There are different types of access modifiers that are used to define the accessibility in different ways.
-
-- __public Access Modifier:__ provides the highest access among all the modifiers. We can access it anywhere in the package. The public modifier allows to use the variable, methods and class to access in the same package.
-- __protected Access Modifier:__ allows the class, method and variable to be accessible within the same package and subclasses.
-- __private Access Modifier:__ used with method, class and variable and it can be only accessible in the class where it is defined.
-- __default Access Modifier:__ When the modifier is not defined (variable, method or class) then it is specified as default method or package private, having accessibility within the same package.
-
-The following rules for inherited methods are enforced −
-
-- Methods declared public in a superclass also must be public in all subclasses.
-- Methods declared protected in a superclass must either be protected or public in subclasses; they cannot be private.
-- Methods declared private are not inherited at all, so there is no rule for them.
-
-<img src="https://usemynotes.com/wp-content/uploads/2021/02/what-are-access-specifiers-in-java.jpg" width=700 />
+**POJOs:** Plain Old Java Object - simple, lightweight Java class that is not bound by any special restrictions or tied to external frameworks. Primary purpose is to encapsulate and hold data cleanly, making code easier to read, test, and maintain. Includes rivate fields with getters and setters, a default no-argument constructor alongside an optional parameterized constructor and often overrides `toString()`, `equals()`, and `hashCode()`. They represent entities or data objects. DTO (Data Transfer Object) and Java Bean are POJOs.
 
 ### **Method Modifiers**
 
@@ -288,6 +272,12 @@ Inheritance is an important pillar of OOP. It is the mechanism in Java by which 
 
 - Method Overriding is achievable only through Inheritance. It is one of the ways by which Java achieves Run Time Polymorphism.
 - The concept of abstraction where we do not have to provide all details, is achieved through inheritance. Abstraction only shows the functionality to the user.
+
+Rules for inherited methods are enforced in terms of access modifiers −
+
+- Methods declared public in a superclass also must be public in all subclasses.
+- Methods declared protected in a superclass must either be protected or public in subclasses; they cannot be private.
+- Methods declared private are not inherited at all, so there is no rule for them.
 
 
 ### **Types of Inheritance**
@@ -468,12 +458,13 @@ Generational ZGC aims to improve application performance, extending the existing
 
 **Immutable classes, immutable collections, records, sealed classes:** 
 
+**POJO vs. JavaBean:** While the terms are often used interchangeably, a JavaBean is a stricter subset of a POJO. Every JavaBean is a POJO, but not every POJO is a JavaBean.
+
 ### **Java Records vs POJOs**
 
 Records are immutable by default. This means that once a record object is created, its values cannot be changed. This can be useful for representing data that should not change once it is created. POJOs, on the other hand, are mutable by default and require additional effort to make them immutable.
 
 https://www.geeksforgeeks.org/java/what-are-java-records-and-how-to-use-them-alongside-constructors-and-methods/
-
 
 
 
