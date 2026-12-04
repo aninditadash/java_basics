@@ -268,7 +268,7 @@ __Why default methods added in interfaces:__ Default methods were introduced in 
 
 ## **Inheritance**
 
-Inheritance is an important pillar of OOP - enables us to reuse existing code or extend an existing type. In Java, a class can inherit another class and multiple interfaces, while an interface can inherit other interfaces. We achieve inheritance by using `extends` keyword. Classes in Java support single inheritance. In the absence of an `extends` keyword, a class implicitly inherits class `java.lang.Object`. A subclass class inherits the non-static protected and public members from the superclass class. The members with default (package-private) access are inherited if the two classes are in the same package. private and static members of a class are not inherited.
+Inheritance is an important pillar of OOP - enables us to reuse existing code or extend an existing type. In Java, a class can inherit another class and multiple interfaces, while an interface can inherit other interfaces. We achieve inheritance by using `extends` keyword. Classes in Java support single inheritance. In the absence of an `extends` keyword, a class implicitly inherits class `java.lang.Object`. A subclass class inherits the non-static protected and public members from the superclass class. The members with default (package-private) access are inherited if the two classes are in the same package. private and static members of a class are not inherited. An interface inherits other interfaces by using the keyword `extends`. Classes use the keyword `implements` to inherit an interface.
 
 **Issues With Multiple Inheritance (w.r.t Interfaces):** In Java, although classes can inherit only one class, they can implement multiple interfaces (Java supports multiple inheritance through interfaces). Until Java 7, interfaces could only define abstract methods - methods without any implementation. So if a class implemented multiple interfaces with the same method signature, it would implement this method once. Java 8 added default methods. This means that if a class implements multiple interfaces, which define defaults methods with the same signature, the child class would inherit separate implementations. This is not allowed, i.e. Java disallows inheritance of multiple implementations of the same methods, defined in separate interfaces. For below example, the code won't compile. To implement both interfaces, override the repair() method. If the interfaces define variables with the same name, access the variable name using the interface name.
 
@@ -302,8 +302,31 @@ public class ArmoredCar extends Car implements Floatable, Flyable {
 }
 ```
 
+**Hidden Class Members:** If both the superclass and subclass define a variable or method with the same name (instance variables), we can access it by prefixing the variable or method with the keywords `this` or `super` - `this` refers to the instance in which it's used and `super` refers to the parent class instance. In case of static variables and methods with the same name - we cant access a static member from the base class in the derived class using `super`, because static members belong to a class and not to instances. We can access it using the parent class name.
 
-It is the mechanism by which one class is allowed to inherit the features (fields and methods) of another class. We are achieving inheritance by using extends keyword. Inheritance is also known as __is-a__ relationship. It supports the concept of _reusability_.
+```java
+public class ArmoredCar extends Car {
+    private String model;
+    public String getAValue() {
+    	return super.model;   // returns value of model defined in base class Car
+    	// return this.model;   // will return value of model defined in ArmoredCar
+    	// return model;   // will return value of model defined in ArmoredCar
+    }
+}
+```
+
+```java
+public class Car {
+    public static String msg() {
+        return "Car";
+    }
+}
+public class ArmoredCar extends Car {
+    public static String msg() {
+        return super.msg(); // this won't compile - use return Car.msg();
+    }
+}
+```
 
 - Method Overriding is achievable only through Inheritance. It is one of the ways by which Java achieves Run Time Polymorphism.
 - The concept of abstraction where we do not have to provide all details, is achieved through inheritance. Abstraction only shows the functionality to the user.
