@@ -268,7 +268,42 @@ __Why default methods added in interfaces:__ Default methods were introduced in 
 
 ## **Inheritance**
 
-Inheritance is an important pillar of OOP. It is the mechanism in Java by which one class is allowed to inherit the features (fields and methods) of another class. We are achieving inheritance by using extends keyword. Inheritance is also known as __is-a__ relationship. It supports the concept of _reusability_.
+Inheritance is an important pillar of OOP - enables us to reuse existing code or extend an existing type. In Java, a class can inherit another class and multiple interfaces, while an interface can inherit other interfaces. We achieve inheritance by using `extends` keyword. Classes in Java support single inheritance. In the absence of an `extends` keyword, a class implicitly inherits class `java.lang.Object`. A subclass class inherits the non-static protected and public members from the superclass class. The members with default (package-private) access are inherited if the two classes are in the same package. private and static members of a class are not inherited.
+
+**Issues With Multiple Inheritance (w.r.t Interfaces):** In Java, although classes can inherit only one class, they can implement multiple interfaces (Java supports multiple inheritance through interfaces). Until Java 7, interfaces could only define abstract methods - methods without any implementation. So if a class implemented multiple interfaces with the same method signature, it would implement this method once. Java 8 added default methods. This means that if a class implements multiple interfaces, which define defaults methods with the same signature, the child class would inherit separate implementations. This is not allowed, i.e. Java disallows inheritance of multiple implementations of the same methods, defined in separate interfaces. For below example, the code won't compile. To implement both interfaces, override the repair() method. If the interfaces define variables with the same name, access the variable name using the interface name.
+
+```java
+public interface Floatable {
+	int duration = 10;
+    default void repair() {
+    	System.out.println("Repairing Floatable object");	
+    }
+}
+
+public interface Flyable {
+	int duration = 20;
+    default void repair() {
+    	System.out.println("Repairing Flyable object");	
+    }
+}
+
+public class ArmoredCar extends Car implements Floatable, Flyable {
+    // this won't compile
+}
+```
+
+```java
+public class ArmoredCar extends Car implements Floatable, Flyable {
+    public void aMethod() {
+    	System.out.println(duration); // won't compile
+    	System.out.println(Floatable.duration); // outputs 10
+    	System.out.println(Flyable.duration); // outputs 20
+    }
+}
+```
+
+
+It is the mechanism by which one class is allowed to inherit the features (fields and methods) of another class. We are achieving inheritance by using extends keyword. Inheritance is also known as __is-a__ relationship. It supports the concept of _reusability_.
 
 - Method Overriding is achievable only through Inheritance. It is one of the ways by which Java achieves Run Time Polymorphism.
 - The concept of abstraction where we do not have to provide all details, is achieved through inheritance. Abstraction only shows the functionality to the user.
@@ -279,8 +314,7 @@ Rules for inherited methods are enforced in terms of access modifiers −
 - Methods declared protected in a superclass must either be protected or public in subclasses; they cannot be private.
 - Methods declared private are not inherited at all, so there is no rule for them.
 
-
-### **Types of Inheritance**
+**Why Java does not support Multiple Inheritance**
 
 
 ## **Polymorphism**
