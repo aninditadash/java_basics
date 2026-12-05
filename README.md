@@ -154,7 +154,7 @@ public class CharTrap {
 
 **Components of Java classes and objects:**  _Access Modifiers_ are used to control the visibility of the variables, methods and classes within a class or package. A class can only _extend/inherit_ another class using `extends` keyword. A class can _implement_ a list of interfaces using `implements` keyword. _Fields_ are variables defined within a class that hold the data/object state. _Constructor_ is a special method in a class with name same as class name and is automatically invoked by JVM when an object is created. _Objects_ are instances of a class that have their state represented by attributes, behaviour represented by the methods and identity represented by its name which enables it to interact with other objects. We can't create objects of an abstract class or an interface. 
 
-`new keyword is responsible for allocating memory for the new object through a constructor. A constructor is typically used to initialize instance variables representing the main properties of the created object. A class can have many constructors, as long as their parameters lists are different (overload). Every constructor that doesn’t call another constructor in the same class has a call to its parent constructor, whether it was written explicitly or inserted by the compiler through super(). An initializer is a block of code that has no associated name or data type and is placed outside of any method, constructor, or another block of code. Java offers two types of initializers, static and instance initializers.
+`new keyword is responsible for allocating memory for the new object through a constructor. A constructor is typically used to initialize instance variables representing the main properties of the created object. A class can have many constructors, as long as their parameters lists are different (overload). Every constructor that doesn;t call another constructor in the same class has a call to its parent constructor, whether it was written explicitly or inserted by the compiler through `super()`. An initializer is a block of code that has no associated name or data type and is placed outside of any method, constructor, or another block of code. Java offers two types of initializers, static and instance initializers.
 
 If a class is marked `public`, we can use it in any package. Also, if the constructor is `public`, we can create an object from this class inside any other object. The fields are generally marked private, which means they're not accessible from the object directly, but we provide access to them through getters and setters. Fields can also be initialized using constructors during object creation.
 
@@ -210,7 +210,11 @@ public class CircleCalc {
 }
 ```
 
-## **Encapsulation**
+---
+
+### **Encapsulation**
+
+Encapsulation is a mechanism that packs data and methods into a single unit. Hides the internal details of an object or system and exposes only the necessary information to the outside world. Focuses on protecting the internal state and behavior of an object or system.
 
 Defined as the wrapping up of data and functionality under a single unit. It is the mechanism of bundling attributes (fields) and behaviour (methods) together within a single object (Class). It involves the practice of hiding certain fields and methods from public access using access modifiers like `private`, `protected`, etc. It also restricts direct access to an object's internal state, allowing interaction only through defined `public` methods (getters and setters).
 
@@ -219,7 +223,9 @@ Defined as the wrapping up of data and functionality under a single unit. It is 
 - __Reusability:__ Encapsulated code is more flexible and reusable for future modifications or requirements.
 - __Security:__ Sensitive data is protected as it cannot be accessed directly.
 
-## **Abstraction**
+---
+
+### **Abstraction**
 
 Data Abstraction is the property by virtue of which only the essential details are displayed to the user. It is the process of showing only essential information and hiding the complex implementation details. In Java, abstraction is achieved using abstract classes and interfaces, allowing you to define a common interface without specifying the full implementation. Java provides two ways to implement abstraction: Abstract Classes (Partial Abstraction), Interface (100% Abstraction).
 
@@ -269,7 +275,9 @@ __Why default methods added in interfaces:__ Default methods were introduced in 
 
 **Difference between Abstraction and Encapsulation in Java:** 
 
-## **Inheritance**
+---
+
+### **Inheritance**
 
 Inheritance is an important pillar of OOP - enables us to reuse existing code or extend an existing type. In Java, a class can inherit another class and multiple interfaces, while an interface can inherit other interfaces. We achieve inheritance by using `extends` keyword. Classes in Java support single inheritance. In the absence of an `extends` keyword, a class implicitly inherits class `java.lang.Object`. A subclass class inherits the non-static protected and public members from the superclass class. The members with default (package-private) access are inherited if the two classes are in the same package. private and static members of a class are not inherited. An interface inherits other interfaces by using the keyword `extends`. Classes use the keyword `implements` to inherit an interface.
 
@@ -331,6 +339,26 @@ public class ArmoredCar extends Car {
 }
 ```
 
+**Object Type Casting in Java:** the process of converting an object reference of one type into another type within an inheritance hierarchy. Note that casting does not change the underlying object in memory; it only changes the type of the reference variable pointing to it. Two types of object casting: 
+
+- Upcasting: converts a subclass (child) reference to a superclass (parent) reference. Java handles this implicitly without needing parentheses because a subclass _is-a_ type of its superclass. We lose access to methods specific to the child class; we can only call methods defined in the parent class.
+- Downcasting: converts a superclass (parent) reference back to a subclass (child) reference.
+
+__`instanceof` keyword:__ used for check if a reference variable contains a given type of object reference or not. It determines whether an object is an instance of a specified type (class, subclass, or interface) at runtime. It returns true if the object is an instance of the Type or a subclass/implementation of Type. Returns false otherwise, including when the object is null. 
+
+__Pattern Matching for instanceof (Java 14+):__ Java 14 introduced pattern matching for instanceof, which simplifies conditional type checking and casting. It allows you to declare a pattern variable directly within the instanceof check, eliminating the need for an explicit cast.
+
+```java
+Movie advMovie = Movie.getMovie("Adventure", "Shawshank Redemption");
+advMovie.watchMovie();  // parent class method
+if (advMovie instanceof Adventure adv) {
+	adv.watchAdventure();  // child class method
+}
+```
+
+We have seen here that a parent class data member is accessed when a reference of parent type refers to a child object. We can access child data members using typecasting. 
+
+
 - Method Overriding is achievable only through Inheritance. It is one of the ways by which Java achieves Run Time Polymorphism.
 - The concept of abstraction where we do not have to provide all details, is achieved through inheritance. Abstraction only shows the functionality to the user.
 
@@ -341,6 +369,9 @@ Rules for inherited methods are enforced in terms of access modifiers −
 - Methods declared private are not inherited at all, so there is no rule for them.
 
 **Why Java does not support Multiple Inheritance**
+
+**Composition, Aggregation, and Association in Java:** 
+
 
 
 ## **Polymorphism**
@@ -378,21 +409,7 @@ __Method Overriding:__ where method in the child class has the same name, return
 - When an overridden method is called through a superclass reference, Java determines which version(superclass/subclasses) of that method is to be executed and it depends on the type of the object being referred to and not the type of the reference variable.
 - A crucial aspect of dynamic method dispatch is upcasting. A superclass reference variable can refer to a subclass object. This is also known as upcasting. Java uses this fact to resolve calls to overridden methods at run time.
 
-### **Class Type Casting in Java**
 
-__`instanceof` keyword:__ used for check if a reference variable contains a given type of object reference or not. It determines whether an object is an instance of a specified type (class, subclass, or interface) at runtime. It returns true if the object is an instance of the Type or a subclass/implementation of Type. Returns false otherwise, including when the object is null. 
-
-__Pattern Matching for instanceof (Java 14+):__ Java 14 introduced pattern matching for instanceof, which simplifies conditional type checking and casting. It allows you to declare a pattern variable directly within the instanceof check, eliminating the need for an explicit cast.
-
-```java
-Movie advMovie = Movie.getMovie("Adventure", "Shawshank Redemption");
-advMovie.watchMovie();  // parent class method
-if (advMovie instanceof Adventure adv) {
-	adv.watchAdventure();  // child class method
-}
-```
-
-We have seen here that a parent class data member is accessed when a reference of parent type refers to a child object. We can access child data members using typecasting. 
 
 
 __Covariant Return Type:__ 
