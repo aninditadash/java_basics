@@ -175,7 +175,10 @@ _Default Constructor:_ automatically created by Java compiler if no other constr
 
 **Access Modifiers:** are used to enforce the level of accessibility or visibility of the variables, classes, and methods within a class or package. Types: `public` - accessible from anywhere, inside any class or package. `private` - accessible inside class where it is declared. `protected` - accessible by classes in package and subclasses inside or outside the package. `default` - this modifier is not defined explicitly (), accessible within the same package but not outside the package (also called package-private).
 
-**POJOs:** Plain Old Java Object - simple, lightweight Java class that is not bound by any special restrictions or tied to external frameworks. Primary purpose is to encapsulate and hold data cleanly, making code easier to read, test, and maintain. Includes rivate fields with getters and setters, a default no-argument constructor alongside an optional parameterized constructor and often overrides `toString()`, `equals()`, and `hashCode()`. They represent entities or data objects. DTO (Data Transfer Object) and Java Bean are POJOs.
+**POJOs:** Plain Old Java Object - simple, lightweight Java class that is not bound by any special restrictions or tied to external frameworks. Includes private fields with getters and setters, a default no-argument constructor alongside an optional parameterized constructor and often overrides `toString()`, `equals()`, and `hashCode()`. Common Uses: DTOs (Data Transfer Objects) - passing structured data cleanly between different layers of an application or over APIs, Database Entities - mapping database rows to Java objects when working with persistence tools like Hibernate or JPA, Easy Testing - because they lack external dependencies, POJOs are lightweight and straightforward to instantiate and unit test.
+
+**JavaBean:** special type of POJO that follows specific conventions. All JavaBeans are POJOs, but not all POJOs are JavaBeans. Rules for a JavaBean: must implement Serializable interface, must have no-argument constructor, all fields must be private and each property should have corresponding getter and setter methods. These fields must be accessed only through these methods (not directly). This design provides encapsulation and controlled access to object properties.
+
 
 ### **Method Modifiers**
 
