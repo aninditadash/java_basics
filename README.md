@@ -383,7 +383,9 @@ Rules for inherited methods are enforced in terms of access modifiers −
 
 
 
-## **Polymorphism**
+---
+
+### **Polymorphism**
 
 Polymorphism allows objects to behave differently based on their specific class type. This means one entity can take many forms. In Java, polymorphism allows the same method or object to behave differently based on the context, specially on the object's actual runtime class. 
 
@@ -391,6 +393,11 @@ Polymorphism allows objects to behave differently based on their specific class 
 - __Method Overriding:__ A child class can redefine a method of its parent class.
 - __Method Overloading:__ We can define multiple methods with the same name but different parameters.
 - __Runtime Decision:__ At runtime, Java determines which method to call depending on the object's actual class.
+
+**Static and Dynamic Binding in Java:** In Java, binding connects a method call to its method body - the Java compiler has to map the name of the method to the final implementation. Static binding resolves at compile time using the reference type, while dynamic binding resolves at runtime using the actual object type. _Unlike instance methods, variables and static methods never use dynamic binding. If a subclass defines a static method or variable with the same name as the parent class, it hides the parent's member rather than overriding it. Calling it through a parent reference will always execute the parent class's version based on the reference type (Hiding class members)._
+
+- Static or early binding (Compile Time): When type of object is determined at compile time and applicable to private, final, and static methods  methods, as well as overloaded methods and instance variables. Slightly faster (no runtime lookup overhead).
+- Dynamic or late binding (Runtime): When a subclass overrides a superclass method, the compiler cannot determine which version to call if the object is held by a parent reference. JVM resolves the call at runtime based on actual object instantiated. Minimal runtime overhead for dynamic dispatch.
 
 In Java Polymorphism is mainly divided into two types: 
 
