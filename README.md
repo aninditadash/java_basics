@@ -80,6 +80,13 @@ Static variables and static and instance methods are stored in `Method Area`/`Cl
 
 **Static/Non-static Methods:** are commonly used for utility functions that perform a specific operation, also can be used for Factory methods that create instances of a class, or methods that perform a global operation that affect all instances of a class. _How to access instance variables/methods from a static method:_ create an instance of the class and call the method/access the variable through the instance. Instance methods can however access the static variables/methods directly without any issues.
 
+**Valid combinations of the instance, class methods, and variables:**
+
+- instance methods can directly access both instance methods and instance variables.
+- instance methods can also access static variables and static methods directly.
+- static methods can access all static variables and other static methods.
+- static methods can't access instance variables and instance methods directly. They need some object reference to do so.
+
 **Scope vs Lifetime:** scope defines where in the code a variable can be accessed, while lifetime defines how long that variable exists in memory during program execution. 
 
 **Method Signature and Method Overloading:** In Java, a method signature is uniquely defined by the method's name and its parameter list (specifically the number, data types, and exact order of the parameters). Return Type, access modifiers, parameter names and thrown exceptions are not part of the method signature. Java compiler enforces that every method within a class must have a unique method signature - this forms the basis for `Method Overloading` - creating multiple methods with the same name but different parameters.
@@ -162,6 +169,25 @@ If a class is marked `public`, we can use it in any package. Also, if the constr
 _Default Constructor:_ automatically created by Java compiler if no other constructor is defined, its not created if a parameterised/no-arg constructor is defined. _Parameterized Constructor:_ A constructor with parameters. _Copy Constructor:_ used to create objects in other ways e.g., create a new object from an existing one, so we can pass another object to this constructor which will copy the data from the passed object to the newly created object.
 
 **Constructor Chaining and Overloading:** `this` keyword is used in constructor chaining where we invoke one constructor from another. We must follow 3 rules when calling one constructor from another: the call to another constructor must be the first line in the constructor, a constructor cannot call itself, same constructor cannot be called more than once. To chain a superclass constructor we have to use `super` instead of `this`. `this` or `super` expression should always be the first statement.
+
+**What if constructor is private:** Making a constructor private restricts other classes from directly instantiating the class using the `new` keyword - trying to do so causes a compile-time error. Methods and nested classes inside the same class can still call the private constructor freely. Code outside the class can't use `new ClassName()` to create objects directly. Class itself decides when and how instances are made, such as through a public static factory or getter method. Inheritance is prevented - because subclass constructors must implicitly or explicitly call a super() constructor, a class with only private constructors cannot be extended. Common use cases: Singleton Pattern - ensures only one instance of a class exists throughout the application, accessed via a public static method like `getInstance()`, Builder Pattern - construct complex objects step-by-step through an inner Builder class rather than passing dozens of parameters directly, Utility Classes and Static Factory Methods.
+
+```java
+public class DatabaseConnection {
+    private static DatabaseConnection instance;
+
+    // Private constructor prevents external instantiation
+    private DatabaseConnection() {}
+
+    // Controlled access point
+    public static DatabaseConnection getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConnection();
+        }
+        return instance;
+    }
+}
+```
 
 **Instance Initialization Block (IIB):** nameless code block to run instance setup code every time an object is created, before the constructor body executes. Primary purpose is to intialize instance variables of an object. Multiple initialisation blocks executed in order as defined in the class definition. Cannot have a return statement.
 
@@ -425,6 +451,12 @@ __Method Overriding:__ where method in the child class has the same name, return
 - When an overridden method is called through a superclass reference, Java determines which version(superclass/subclasses) of that method is to be executed and it depends on the type of the object being referred to and not the type of the reference variable.
 - A crucial aspect of dynamic method dispatch is upcasting. A superclass reference variable can refer to a subclass object. This is also known as upcasting. Java uses this fact to resolve calls to overridden methods at run time.
 
+---
+
+### Immutable classes, Inner Classes, Immutable collections, Records, Sealed classes
+
+**Inner classes and Static Nested classes:** Java allows us to create a class within a class. It provides a way of grouping elements in a single place which results in organized and readable code. The nested class architecture is divided into two types: nested classes that we declare static are called static nested classes and nested classes that are non-static are called inner classes. Main difference between these two is that the inner classes have access to all members of the enclosing class (including private ones), whereas the static nested classes only have access to static members of the outer class. Static nested classes behave exactly like any other top-level class – but are enclosed in the only class that will access it, to provide better packaging convenience.
+
 
 
 
@@ -549,7 +581,7 @@ Generational ZGC aims to improve application performance, extending the existing
 
 ### **Core Java Questions and Answers**
 
-**Immutable classes, immutable collections, records, sealed classes:** 
+
 
 **POJO vs. JavaBean:** While the terms are often used interchangeably, a JavaBean is a stricter subset of a POJO. Every JavaBean is a POJO, but not every POJO is a JavaBean.
 
