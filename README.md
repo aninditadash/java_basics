@@ -179,7 +179,6 @@ _Default Constructor:_ automatically created by Java compiler if no other constr
 
 **JavaBean:** special type of POJO that follows specific conventions. All JavaBeans are POJOs, but not all POJOs are JavaBeans. Rules for a JavaBean: must implement Serializable interface, must have no-argument constructor, all fields must be private and each property should have corresponding getter and setter methods. These fields must be accessed only through these methods (not directly). This design provides encapsulation and controlled access to object properties.
 
-
 ### **Method Modifiers**
 
 In addition to access modifiers, methods have other modifiers.
@@ -341,26 +340,36 @@ public class ArmoredCar extends Car {
 
 **Object Type Casting in Java:** the process of converting an object reference of one type into another type within an inheritance hierarchy. Note that casting does not change the underlying object in memory; it only changes the type of the reference variable pointing to it. Two types of object casting: 
 
-- Upcasting: converts a subclass (child) reference to a superclass (parent) reference. Java handles this implicitly without needing parentheses because a subclass _is-a_ type of its superclass. We lose access to methods specific to the child class; we can only call methods defined in the parent class.
-- Downcasting: converts a superclass (parent) reference back to a subclass (child) reference.
-
-__`instanceof` keyword:__ used for check if a reference variable contains a given type of object reference or not. It determines whether an object is an instance of a specified type (class, subclass, or interface) at runtime. It returns true if the object is an instance of the Type or a subclass/implementation of Type. Returns false otherwise, including when the object is null. 
-
-__Pattern Matching for instanceof (Java 14+):__ Java 14 introduced pattern matching for instanceof, which simplifies conditional type checking and casting. It allows you to declare a pattern variable directly within the instanceof check, eliminating the need for an explicit cast.
+- Upcasting: converts a subclass (child) reference to a superclass (parent) reference. Java handles this implicitly without needing parentheses because a subclass _is-a_ type of its superclass. No access to methods specific to the child class; only methods defined in the parent class are accessible.
+- Downcasting: converts a superclass (parent) reference back to a subclass (child) reference. We must explicitly specify the target type in parentheses. Restores access to methods and fields unique to the subclass. If the underlying object is not actually an instance of the target subclass, Java throws a ClassCastException at runtime. Use `instanceof` operator to verify an object's actual type before downcasting to prevent this exception. Java 16+ introduced Pattern Matching for instanceof, which simplifies conditional type checking and casting and eliminates need for an explicit cast.
 
 ```java
-Movie advMovie = Movie.getMovie("Adventure", "Shawshank Redemption");
-advMovie.watchMovie();  // parent class method
-if (advMovie instanceof Adventure adv) {
-	adv.watchAdventure();  // child class method
+class Animal {
+    void eat() { System.out.println("Eating..."); }
+}
+
+class Dog extends Animal {
+    void bark() { System.out.println("Barking..."); }
+}
+
+// Upcasting (Automatic)
+Animal myAnimal = new Dog(); 
+myAnimal.eat();
+
+// Downcasting (Manual)
+Dog myDog = (Dog) myAnimal; 
+myDog.bark();
+
+if (myAnimal instanceof Dog) {
+    Dog myDog = (Dog) myAnimal;
+    myDog.bark();
+}
+
+// Java 16+ Pattern Matching
+if (myAnimal instanceof Dog myDog) {
+    myDog.bark(); // myDog is automatically cast and scoped here
 }
 ```
-
-We have seen here that a parent class data member is accessed when a reference of parent type refers to a child object. We can access child data members using typecasting. 
-
-
-- Method Overriding is achievable only through Inheritance. It is one of the ways by which Java achieves Run Time Polymorphism.
-- The concept of abstraction where we do not have to provide all details, is achieved through inheritance. Abstraction only shows the functionality to the user.
 
 Rules for inherited methods are enforced in terms of access modifiers −
 
