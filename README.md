@@ -96,6 +96,17 @@ Static variables and static and instance methods are stored in `Method Area`/`Cl
 - **Specificity Rule:** Subtypes beat supertypes; sibling types cause ambiguity errors.
 - **Bytecode Erasure:** Generic parameters erase to raw types, causing signature collisions at the JVM level.
 
+**Type Promotion in Method Overloading:** Method overloading provides type promotion, which is widening primitive conversion. One given type is implicitly promoted to another one when there's no matching between the types of the arguments passed to the overloaded method and a specific method implementation. type promotion rules that apply for method overloading:
+
+- byte can be promoted to short, int, long, float, or double
+- short can be promoted to int, long, float, or double
+- char can be promoted to int, long, float, or double
+- int can be promoted to long, float, or double
+- long can be promoted to float or double
+- float can be promoted to double
+
+
+
 ```java
 void display(int a)          // Signature: display(int)
 void display(String b)       // Signature: display(String) -> Valid (different type)
@@ -413,43 +424,27 @@ Rules for inherited methods are enforced in terms of access modifiers −
 
 ### **Polymorphism**
 
-Polymorphism allows objects to behave differently based on their specific class type. This means one entity can take many forms. In Java, polymorphism allows the same method or object to behave differently based on the context, specially on the object's actual runtime class. 
-
-- __Multiple Behaviors:__ The same method can behave differently depending on the object that calls this method.
-- __Method Overriding:__ A child class can redefine a method of its parent class.
-- __Method Overloading:__ We can define multiple methods with the same name but different parameters.
-- __Runtime Decision:__ At runtime, Java determines which method to call depending on the object's actual class.
+Polymorphism is one of the fundamental concepts of Object-Oriented Programming (OOP) that allows a single entity to take multiple forms. It enables the same method or interface to behave differently depending on the object involved. It is achieved through method overloading and method overriding.
 
 **Static and Dynamic Binding in Java:** In Java, binding connects a method call to its method body - the Java compiler has to map the name of the method to the final implementation. Static binding resolves at compile time using the reference type, while dynamic binding resolves at runtime using the actual object type. _Unlike instance methods, variables and static methods never use dynamic binding. If a subclass defines a static method or variable with the same name as the parent class, it hides the parent's member rather than overriding it. Calling it through a parent reference will always execute the parent class's version based on the reference type (Hiding class members)._
 
 - Static or early binding (Compile Time): When type of object is determined at compile time and applicable to private, final, and static methods  methods, as well as overloaded methods and instance variables. Slightly faster (no runtime lookup overhead).
 - Dynamic or late binding (Runtime): When a subclass overrides a superclass method, the compiler cannot determine which version to call if the object is held by a parent reference. JVM resolves the call at runtime based on actual object instantiated. Minimal runtime overhead for dynamic dispatch.
 
-In Java Polymorphism is mainly divided into two types: 
+**Polymorphism in Java:** Compile-Time Polymorphism (_Static Polymorphism_) - occurs when the method to be executed is determined during compilation, achieved through method overloading - method selection occurs at compile time. Runtime Polymorphism (_Dynamic Polymorphism_) - occurs when the method call is resolved during program execution, chieved through method overriding - method selection occurs at runtime and depends on the actual object type on which the method is invoked.
 
-- __Compile-Time Polymorphism (Static):__ is also known as static polymorphism or early binding. It is a type of polymorphism that is resolved during the compilation process. Overloading of methods is called through the reference variable of a class. Compile-time polymorphism is achieved by method overloading and operator overloading (not supported by Java).
-- __Runtime Polymorphism (Dynamic):__ known as Dynamic Method Dispatch. It is a process in which a function call to the overridden method is resolved at runtime, rather than compile time. This type of polymorphism is achieved by Method Overriding.
+**Method Overloading:** We can overload static or instance methods - but instance and static methods with same name and different parameters will lead to compile-time error. Methods can be overloaded by subclasses - because a subclass inherits one version of the method from the parent class, and then the subclass can have another overloaded version of that method.
 
-### **Method Overloading and Method Overriding**
+**Method Overriding:** occurs when a subclass provides its own implementation of a method already defined in its superclass. The overridden method is selected based on the actual object created. Here overridden method in the child class should have the same name, return-type and parameters as in parent class. 
 
-__Method Overloading:__ where more than one method share the same name with different signature(Parameters) in a class. 
-
-- Difference in parameters may include number of parameters, datatype of parameters and their order.
-- The return type of these methods may or may not be same. So, having 2 methods with same name and parameters list but different return type will be illegal with compilation error.
-- It reduces duplicate code.
-- We can overload static or instance methods. But, we cannot have an instance and a static method with same name with different parameters.
-- Methods can be overloaded by subclasses. Its because a subclass inherits one version of the method from the parent class, and then the subclass can have another overloaded version of that method.
-- Overloaded methods with same name but different parameter list can use different visibility settings (e.g. one can be public another private).
-
-__Method Overriding:__ where method in the child class has the same name, return-type and parameters as in parent class. 
-
-- The child class provides the implementation for the method already written.
-- We cant override static methods.
-- Overriden methods must have the same return type or covariant return type in the child class.
-- The overriden method cant have a lower access modifier, i.e. it cant have more restrictive access.
-- Final methods cannot be overridden.
+- static methods cannot be overriden.
+- Return type of the child class can be same or a subclass of the return type in the parent method (this subclass return also called covariant type).
+- Access modifier of overriden method can either be same as parent method or it should not be restrictive than the super class method, e.g. public in superclass, protected in subclass - compiler error. protected in superclass, public in subclass - works.
+- constructor, `private` and `final` methods cannot be overridden because they are not inherited.
 - When an overridden method is called through a superclass reference, Java determines which version(superclass/subclasses) of that method is to be executed and it depends on the type of the object being referred to and not the type of the reference variable.
 - A crucial aspect of dynamic method dispatch is upcasting. A superclass reference variable can refer to a subclass object. This is also known as upcasting. Java uses this fact to resolve calls to overridden methods at run time.
+
+**Covariant type:**
 
 ---
 
