@@ -309,13 +309,20 @@ __Private Methods in Interfaces (Java 9):__ Interface can now include private me
 
 __Why default methods added in interfaces:__ Default methods were introduced in Java 8 to address the challenge of evolving interfaces without breaking existing code that implements those interfaces. Backward Compatibility and Interface Evolution: Prior to Java 8, if a new abstract method was added to an interface, all classes that implemented that interface were required to provide an implementation for the new method. This could lead to significant refactoring, especially in large codebases with many implementing classes. Default methods allow new methods to be added to an interface with a default implementation, meaning that existing implementing classes do not need to be modified unless they specifically want to override the default behavior.
 
-**Difference between Abstraction and Encapsulation in Java:** 
+**Difference between Abstraction and Encapsulation in Java:** More details (https://www.baeldung.com/cs/abstraction-vs-encapsulation).
 
 ---
 
 ### **Inheritance**
 
 Inheritance is an important pillar of OOP - enables us to reuse existing code or extend an existing type. In Java, a class can inherit another class and multiple interfaces, while an interface can inherit other interfaces. We achieve inheritance by using `extends` keyword. Classes in Java support single inheritance. In the absence of an `extends` keyword, a class implicitly inherits class `java.lang.Object`. A subclass class inherits the non-static protected and public members from the superclass class. The members with default (package-private) access are inherited if the two classes are in the same package. private and static members of a class are not inherited. An interface inherits other interfaces by using the keyword `extends`. Classes use the keyword `implements` to inherit an interface.
+
+**Types of Inheritance:** Single inheritance - a subclass inherits from one superclass (A → B). Multilevel inheritance - a class inherits from a subclass, forming a chain (A → B → C). Hierarchical inheritance - multiple subclasses inherit from a single superclass (A → B and A → C). Multiple inheritance - a subclass inherits from multiple parent classes (A, B → C). Hybrid inheritance - a mix of two or more inheritance types - supported in Java by combining class inheritance (`extends`) with multiple interfaces (`implements`). All other inheritance types are supported except multiple inheritance.
+
+**Why Java does not support Multiple Inheritance and how to avoid Multiple Inheritance in Java:** Java does not support multiple inheritance with classes primarily to keep the language simple and avoid the ambiguity of the "Diamond Problem". The diamond problem is the classic issue that can arise with multiple inheritance. It occurs when the class inherits from the two classes that have a common ancestor (A → B,C and B,C → D). This situation forms the diamond-shaped inheritance hierarchy. It can lead to ambiguity in the method resolution. _How Java Solves This Instead:_ we have flexibility of multiple inheritance through:
+
+- Interfaces: In Java, interfaces are used to define the contract for the set of behaviors without implementing them. Classes can implement multiple interfaces and it can allow them to inherit method signatures from multiple sources. Even with default methods (Java 8), Java forces the developer to explicitly override any conflicting method, eliminating guesswork.
+- Composition: Instead of inheriting behavior from multiple classes (`is-a` relationship), we can utilize composition where the objects are composed of the other objects (`has-a` relationship) to achieve the code reuse without the complexities of the inheritance. This can promote better encapsulation and flexibility of the code.
 
 **Issues With Multiple Inheritance (w.r.t Interfaces):** In Java, although classes can inherit only one class, they can implement multiple interfaces (Java supports multiple inheritance through interfaces). Until Java 7, interfaces could only define abstract methods - methods without any implementation. So if a class implemented multiple interfaces with the same method signature, it would implement this method once. Java 8 added default methods. This means that if a class implements multiple interfaces, which define defaults methods with the same signature, the child class would inherit separate implementations. This is not allowed, i.e. Java disallows inheritance of multiple implementations of the same methods, defined in separate interfaces. For below example, the code won't compile. To implement both interfaces, override the repair() method. If the interfaces define variables with the same name, access the variable name using the interface name.
 
@@ -414,7 +421,7 @@ Rules for inherited methods are enforced in terms of access modifiers −
 - Methods declared protected in a superclass must either be protected or public in subclasses; they cannot be private.
 - Methods declared private are not inherited at all, so there is no rule for them.
 
-**Why Java does not support Multiple Inheritance**
+
 
 **Composition, Aggregation, and Association in Java:** 
 
@@ -438,7 +445,7 @@ Polymorphism is one of the fundamental concepts of Object-Oriented Programming (
 **Method Overriding (For instance methods):** occurs when a subclass provides its own implementation of a method already defined in its superclass. The overridden method is selected based on the actual object created. Here overridden method in the child class should have the same name, return-type and parameters as in parent class.  Here, method resolution is done on the basis of the object type.
 
 - static methods cannot be overriden.
-- Return type of the child class can be same or a subtype of the return type in the parent method (this subtype is also called covariant type).
+- Return type of the child class can be same or a subtype of the return type in the parent method (this subtype also called `covariant` return type).
 - Access modifier of overridden method can either be same as parent method or it should not be restrictive than the super class method, e.g. public in superclass, protected in subclass - compiler error. protected in superclass, public in subclass - works.
 - constructor, `private` and `final` methods cannot be overridden because they are not inherited.
 - When an overridden method is called through a superclass reference, Java determines which version (superclass/subclass) of that method is to be executed and it depends on the object type and not the reference type.
@@ -456,7 +463,14 @@ Polymorphism is one of the fundamental concepts of Object-Oriented Programming (
 
 **Field hiding in Java (For both static and instance fields):** occurs when a subclass declares a field (instance or static variable) with the exact same name as a field in its superclass. Unlike instance methods, variables cannot be overridden in Java—instead, the child class's field hides the parent class's field, even if they have different data types. Field access in Java is resolved at compile time based entirely on the type of the reference variable, not the actual object created at runtime. Both fields still exist in memory on a subclass instance, and you can access the hidden superclass field using the super keyword or by casting the object to the parent type.
 
-**Covariant type:**
+| Concept | Where It Happens | Applies To | Resolved At |
+| :--- | :--- | :--- | :--- |
+| **Field Hiding** | Superclass → Subclass | Instance & `static` variables | Compile time (by reference type) |
+| **Method Hiding** | Superclass → Subclass | `static` methods only | Compile time (by reference type) |
+| **Method Overriding** | Superclass → Subclass | Instance methods only | Runtime (by actual object type) |
+| **Variable Shadowing** | Within the same class/method | Local variables/parameters hiding class fields | Compile time (by innermost scope) |
+
+**Covariant Return Type in Java:** allows an overriding method in a subclass to return a more specific type (a subtype) than the return type declared by the overridden method in the superclass.
 
 ---
 
