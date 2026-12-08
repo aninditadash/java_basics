@@ -433,9 +433,9 @@ Polymorphism is one of the fundamental concepts of Object-Oriented Programming (
 
 **Polymorphism in Java:** Compile-Time Polymorphism (_Static Polymorphism_) - occurs when the method to be executed is determined during compilation, achieved through method overloading - method selection occurs at compile time. Runtime Polymorphism (_Dynamic Polymorphism_) - occurs when the method call is resolved during program execution, chieved through method overriding - method selection occurs at runtime and depends on the actual object type on which the method is invoked.
 
-**Method Overloading:** We can overload static or instance methods - but instance and static methods with same name and different parameters will lead to compile-time error. Methods can be overloaded by subclasses - because a subclass inherits one version of the method from the parent class, and then the subclass can have another overloaded version of that method. Overloading of methods is not influenced by return type/`throws` clauses.
+**Method Overloading (For both static and instance methods):** We can overload static or instance methods - but instance and static methods with same name and different parameters will lead to compile-time error. Methods can be overloaded by subclasses - because a subclass inherits one version of the method from the parent class, and then the subclass can have another overloaded version of that method. Overloading of methods is not influenced by return type/`throws` clauses.
 
-**Method Overriding:** occurs when a subclass provides its own implementation of a method already defined in its superclass. The overridden method is selected based on the actual object created. Here overridden method in the child class should have the same name, return-type and parameters as in parent class. 
+**Method Overriding (For instance methods):** occurs when a subclass provides its own implementation of a method already defined in its superclass. The overridden method is selected based on the actual object created. Here overridden method in the child class should have the same name, return-type and parameters as in parent class.  Here, method resolution is done on the basis of the object type.
 
 - static methods cannot be overriden.
 - Return type of the child class can be same or a subtype of the return type in the parent method (this subtype is also called covariant type).
@@ -444,7 +444,17 @@ Polymorphism is one of the fundamental concepts of Object-Oriented Programming (
 - When an overridden method is called through a superclass reference, Java determines which version (superclass/subclass) of that method is to be executed and it depends on the object type and not the reference type.
 - The overidden method is not allowed to introduce new checked exceptions to the set of checked exceptions specified in the parent method, it can either eliminate one or more checked exceptions or substitute a checked exception with another checked exception which is a descendant/subclass of the checked exception listed in the parent method.
 
-**Method hiding in Java:** occurs when a subclass defines a static method with the exact same name and parameter signature as a static method in its superclass. Instead of overriding the parent class's method, the child class's method shadows (hides) it.
+**Method hiding in Java (For static methods):** occurs when a subclass defines a static method with the exact same name and parameter signature as a static method in its superclass. Instead of overriding the parent class's method, the child class's method shadows (hides) it. Because static methods belong to the class rather than an individual object instance, they are resolved at compile time (static binding). Static method bind during the compile time using the reference type not object type, i.e. method resolution is done on the basis of reference type.
+
+| Feature | Method Hiding | Method Overriding |
+| :--- | :--- | :--- |
+| **Method Type** | `static` methods only. | Instance (non-static) methods only. |
+| **Resolution Time** | Compile time (Static binding). | Runtime (Dynamic binding). |
+| **Determined By** | Type of the reference variable. | Type of the actual object. |
+| **Polymorphism** | Does not support runtime polymorphism. | Core mechanism for runtime polymorphism. |
+| **`super` Keyword** | Cannot use `super` inside `static` methods. | Can use `super` to call the parent's version. |
+
+**Field hiding in Java (For both static and instance fields):** occurs when a subclass declares a field (instance or static variable) with the exact same name as a field in its superclass. Unlike instance methods, variables cannot be overridden in Java—instead, the child class's field hides the parent class's field, even if they have different data types. Field access in Java is resolved at compile time based entirely on the type of the reference variable, not the actual object created at runtime. Both fields still exist in memory on a subclass instance, and you can access the hidden superclass field using the super keyword or by casting the object to the parent type.
 
 **Covariant type:**
 
