@@ -430,6 +430,8 @@ Polymorphism is one of the fundamental concepts of Object-Oriented Programming (
 
 **Covariant Return Type in Java:** allows an overriding method in a subclass to return a more specific type (a subtype) than the return type declared by the overridden method in the superclass.
 
+**`final` Keyword in Java:** 
+
 ---
 
 ### Immutable classes, Inner Classes, Immutable collections, Records, Sealed classes
