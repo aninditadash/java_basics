@@ -216,16 +216,6 @@ public class DatabaseConnection {
 
 **JavaBean:** special type of POJO that follows specific conventions. All JavaBeans are POJOs, but not all POJOs are JavaBeans. Rules for a JavaBean: must implement Serializable interface, must have no-argument constructor, all fields must be private and each property should have corresponding getter and setter methods. These fields must be accessed only through these methods (not directly). This design provides encapsulation and controlled access to object properties.
 
-### **Method Modifiers**
-
-In addition to access modifiers, methods have other modifiers.
-
-- __abstract:__ When you declare a method abstract, a method body is always omitted. An abstract method can only be declared on an abstract class or an interface.
-- __static:__ Sometimes called a class method, rather than an instance method, because it's called directly on the Class instance.
-- __final:__ A method that is final cannot be overridden by subclasses.
-- __default:__ Only applicable to an interface.
-- __synchronized:__ This modifier manages how multiple threads will access the code in this method.
-
 **Packages in Java:** In Java, packages are used to organise classes into `namespaces`. A package is a collection of related classes, interfaces, annotations and enums grouped together into logical units, making it easier to manage and maintain code. This also provides encapsulation - hiding implementation details from other parts of the code. They provide a way to avoid naming conflicts between classes, interfaces, etc. by giving them unique names within a package.
 
 **Final Keyword in Java:** final keyword applied to a field means that the field's value can no longer be changed after initialization. Used to define constants in Java. Constants must be initialized either when they’re declared or in a constructor.
@@ -248,54 +238,39 @@ public class CircleCalc {
 
 ---
 
-### **Encapsulation**
+### **Encapsulation and Abstraction**
 
-Encapsulation is a mechanism that packs data and methods into a single unit. Hides the internal details of an object or system and exposes only the necessary information to the outside world. Focuses on protecting the internal state and behavior of an object or system.
+**Encapsulation:** is a mechanism that packs data and methods into a single unit. Hides the internal details of an object or system and exposes only the necessary information to the outside world. Focuses on protecting the internal state and behavior of an object or system. In Hava, we achieve encapsulation using access modifiers, getters, and setters. They determine the level of access to a class, method, or variable.
 
-Defined as the wrapping up of data and functionality under a single unit. It is the mechanism of bundling attributes (fields) and behaviour (methods) together within a single object (Class). It involves the practice of hiding certain fields and methods from public access using access modifiers like `private`, `protected`, etc. It also restricts direct access to an object's internal state, allowing interaction only through defined `public` methods (getters and setters).
+**Abstraction:** means only the essential details are displayed to the user and hiding the complex implementation details. Common form of abstraction in OOP is data abstraction where a set of abstract operations fully define the behavior of an abstract data object. We achieve data abstraction using abstract classes and interfaces. _Difference:_ encapsulation is about hiding information, while abstraction is about hiding implementation.
 
-- __Data Hiding:__ The internal data of an object is hidden from the outside world, preventing direct access.
-- __Data Integrity:__ Only validated or safe values can be assigned to an object’s attributes via setter methods.
-- __Reusability:__ Encapsulated code is more flexible and reusable for future modifications or requirements.
-- __Security:__ Sensitive data is protected as it cannot be accessed directly.
+**Abstract Class:** An abstract class is a class we can't instantiate. We use abstraction to provide a common interface for related classes. Abstract classes can have both abstract and non-abstract methods. Abstract methods are those without an implementation. We implement them in the classes inheriting the abstract base class. A subclass derived from an abstract class must either implement all the base class’s abstract methods or be abstract itself.
 
----
-
-### **Abstraction**
-
-Data Abstraction is the property by virtue of which only the essential details are displayed to the user. It is the process of showing only essential information and hiding the complex implementation details. In Java, abstraction is achieved using abstract classes and interfaces, allowing you to define a common interface without specifying the full implementation. Java provides two ways to implement abstraction: Abstract Classes (Partial Abstraction), Interface (100% Abstraction).
-
-### __Abstract Classes and Abstract Methods__
-
-- An abstract class is a class that is declared with an abstract keyword.
-- An abstract method is a method that is declared without implementation.
-- An abstract class may have both abstract methods (methods without implementation) and concrete methods (methods with implementation).
-- Any class that contains one or more abstract methods must also be declared with an abstract keyword.
-- We can have an abstract class without any abstract methods. This allows us to create classes that cannot be instantiated but can only be inherited. 
-- There can be no object of an abstract class. That is, an abstract class can not be directly instantiated with the new operator.
-- An abstract class can contain constructors, which are called when an instance of an inherited class is created.
-- Concrete classes are those that extend the abstract class or implement the interface and should contain the program logic.
+- Declared with an `abstract` keyword.
+- An abstract class may not have any abstract methods.
 - Abstract classes can also have final methods (methods that cannot be overridden).
-- An abstract method in an abstract class can not be declared as final, as it will yield an error: "Illegal combination of modifiers: abstract and final".
-- If the Child class is unable to provide implementation to all abstract methods of the Parent class then we should declare that Child class as abstract so that the next level Child class should provide implementation to the remaining abstract methods.
-- Similar to the interface we can define static methods in an abstract class that can be called independently without an object.
-- So, an abstract class can have a main method, as the main method in Java is a static method.
+- An abstract method in an abstract class can not be declared as final, as it will yield a compiler error: "Illegal combination of modifiers: abstract and final" (it cant be final because the child class needs to provide implementation for the abstract method).
+- We can define static methods in an abstract class that can be called independently without an object, so an abstract class can have a `main` method.
 
-### **Interface**
+**Interface:** An interface is a collection of abstract methods and constants. They define a set of functionalities that a class must implement. So, an interface is like a contract a class agrees to fulfill so that other classes know how to use it and communicate with it. A class that implements an interface must implement all its methods. They are used to achieve abstraction, polymorphism and multiple inheritances. In an interface, we're allowed to use: constants variables, abstract methods, static methods and default methods.
 
-An Interface is defined as an abstract type used to specify the behaviour of a class. An interface in Java is a blueprint of a behaviour. A Java interface contains static constants and abstract methods. Apart from abstraction, interfaces can also be used to implement multiple inheritance in Java. Its more like a contract between the class and client code which the compiler enforces.
-
-- By default, variables in an interface are public, static, and final.
-- It supports loose coupling (classes depend on behavior, not implementation).
-- In other words, interfaces primarily define methods that other classes must implement.
-- An interface in Java defines a set of behaviours that a class can implement, usually representing an IS-A relationship, but not always in every scenario.
+- Interfaces can't be instantiated directly.
+- An interface can be empty, with no methods or variables in it.
+- We can't use the final word in the interface definition, as it will result in a compiler error.
 - All interface declarations should have the public or default access modifier; the abstract modifier will be added automatically by the compiler.
-- Default methods in interfaces introduced in JDK8 where we can provide a method implementation within the interface itself.
+- An interface method can't be protected or final.
+- Java 9 introduced the possibility to define private methods in interfaces and they must have a method body (implementation).
+- Interface variables are public, static, and final by definition; we're not allowed to change their visibility.
+- Private methods are primarily used to share common code between multiple default or static methods within the interface, preventing code duplication.
+- Interfaces can also have private static methods, which can be called from other static methods or default methods within the interface.
+
+
+- Default methods in interfaces introduced in Java  where we can provide a method implementation within the interface itself.
 - Static methods were also introduced in JDK8, that can be called independently without an object. These methods are not inherited. 
 - We use interfaces to add certain behavioral functionality that can be used by unrelated classes. For instance, Comparable, Comparator, and Cloneable are Java interfaces that can be implemented by unrelated classes, e.g. - Comparator interface is used to compare two instances of a class.
 - One interface can inherit another by the use of keyword `extends`. When a class implements an interface that inherits another interface, it must provide an implementation for all methods required by the interface inheritance chain.
 - Inside the Interface, constructors are not allowed.
-- Java classes support singular inheritance. However, by using interfaces, we’re also able to implement multiple inheritances.
+- Java classes support singular inheritance. However, by using interfaces, we're also able to implement multiple inheritances.
 
 __All methods on an interface are implicitly public:__ If we omit an access modifier on a class member, its implicitly package-private.  If we omit an access modifier on an interface member, its implicitly public. Changing the access modifier of a method to protected on an interface is a compiler error, whether the method is concrete or abstract. Only a concrete method can have private access.
 
@@ -303,13 +278,9 @@ __Private Methods in Interfaces (Java 9):__ Interface can now include private me
 
 - Private methods are defined within the interface but it cannot be accessed by the implementing classes.
 - Private methods cannot be overridden by implementing classes as they are not inherited.
-- Unlike abstract methods, private methods in interfaces must have a method body (implementation).
-- Private methods are primarily used to share common code between multiple default or static methods within the interface, preventing code duplication.
-- Interfaces can also have private static methods, which can be called from other static methods or default methods within the interface.
+- Unlike abstract methods, private methods in interfaces ).
 
 __Why default methods added in interfaces:__ Default methods were introduced in Java 8 to address the challenge of evolving interfaces without breaking existing code that implements those interfaces. Backward Compatibility and Interface Evolution: Prior to Java 8, if a new abstract method was added to an interface, all classes that implemented that interface were required to provide an implementation for the new method. This could lead to significant refactoring, especially in large codebases with many implementing classes. Default methods allow new methods to be added to an interface with a default implementation, meaning that existing implementing classes do not need to be modified unless they specifically want to override the default behavior.
-
-**Difference between Abstraction and Encapsulation in Java:** More details (https://www.baeldung.com/cs/abstraction-vs-encapsulation).
 
 ---
 
