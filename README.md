@@ -257,30 +257,17 @@ public class CircleCalc {
 - Interfaces can't be instantiated directly.
 - An interface can be empty, with no methods or variables in it.
 - We can't use the final word in the interface definition, as it will result in a compiler error.
-- All interface declarations should have the public or default access modifier; the abstract modifier will be added automatically by the compiler.
-- An interface method can't be protected or final.
-- Java 9 introduced the possibility to define private methods in interfaces and they must have a method body (implementation).
+- All interface declarations should have the `public` or `default `access modifier; the `abstract` modifier will be added automatically by the compiler.
+- An interface method can't be `protected` or `final`.
+- Java 8 introduced `default` methods in interfaces where we can provide a method implementation within the interface itself.
+- Java 9 introduced the possibility to define `private` methods in interfaces and they must have a method body (implementation).
 - Interface variables are public, static, and final by definition; we're not allowed to change their visibility.
 - Private methods are primarily used to share common code between multiple default or static methods within the interface, preventing code duplication.
 - Interfaces can also have private static methods, which can be called from other static methods or default methods within the interface.
+- Java 8 also introduced `static` methods in interfaces, that can be called independently without an object. These methods are not inherited.
+- An interface can inherit another by the use of keyword `extends`. When a class implements an interface that inherits another interface, it must provide an implementation for all methods required by the interface inheritance chain.
 
-
-- Default methods in interfaces introduced in Java  where we can provide a method implementation within the interface itself.
-- Static methods were also introduced in JDK8, that can be called independently without an object. These methods are not inherited. 
-- We use interfaces to add certain behavioral functionality that can be used by unrelated classes. For instance, Comparable, Comparator, and Cloneable are Java interfaces that can be implemented by unrelated classes, e.g. - Comparator interface is used to compare two instances of a class.
-- One interface can inherit another by the use of keyword `extends`. When a class implements an interface that inherits another interface, it must provide an implementation for all methods required by the interface inheritance chain.
-- Inside the Interface, constructors are not allowed.
-- Java classes support singular inheritance. However, by using interfaces, we're also able to implement multiple inheritances.
-
-__All methods on an interface are implicitly public:__ If we omit an access modifier on a class member, its implicitly package-private.  If we omit an access modifier on an interface member, its implicitly public. Changing the access modifier of a method to protected on an interface is a compiler error, whether the method is concrete or abstract. Only a concrete method can have private access.
-
-__Private Methods in Interfaces (Java 9):__ Interface can now include private methods.
-
-- Private methods are defined within the interface but it cannot be accessed by the implementing classes.
-- Private methods cannot be overridden by implementing classes as they are not inherited.
-- Unlike abstract methods, private methods in interfaces ).
-
-__Why default methods added in interfaces:__ Default methods were introduced in Java 8 to address the challenge of evolving interfaces without breaking existing code that implements those interfaces. Backward Compatibility and Interface Evolution: Prior to Java 8, if a new abstract method was added to an interface, all classes that implemented that interface were required to provide an implementation for the new method. This could lead to significant refactoring, especially in large codebases with many implementing classes. Default methods allow new methods to be added to an interface with a default implementation, meaning that existing implementing classes do not need to be modified unless they specifically want to override the default behavior.
+**Why default methods added in interfaces:** Default methods were introduced in Java 8 to address the challenge of evolving interfaces without breaking existing code that implements those interfaces. Prior to Java 8, if a new abstract method was added to an interface, all classes that implemented that interface were required to provide an implementation for the new method. This could lead to significant refactoring, especially in large codebases with many implementing classes. Default methods allow new methods to be added to an interface with a default implementation, meaning that existing implementing classes do not need to be modified unless they specifically want to override the default behavior.
 
 ---
 
