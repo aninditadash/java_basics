@@ -563,7 +563,7 @@ public final class Order {
 
  public List<LineItem> items() { return items; } // already unmodifiable, safe to expose
 
- public Order withItem(LineItem item) { // “wither” instead of a setter
+ public Order withItem(LineItem item) { // "wither" instead of a setter
 	 var copy = new ArrayList<>(items);
 	 copy.add(item);
 	 return new Order(id, copy, createdAt);
@@ -571,7 +571,11 @@ public final class Order {
 }
 ```
 
-**Immutable Collections:** 
+**Immutable Collections:** Java 9 introduced factory methods to easily create immutable collections, namely `List.of()`, `Set.of()`, and `Map.of()`. Any attempt to add (`add()`), remove (`remove()`), or modify (`put()`) elements in these collections after their creation will result in `UnsupportedOperationException`.  Use `List.copyOf()`, `Set.copyOf()`, or `Map.copyOf()` to create an immutable copy of an existing collection. Changes to the original collection will not affect the copy. Since their state cannot change, are thread-safe. 
+
+`Arrays.asList()` vs `List.of()`: `Arrays.asList()` returns a fixed-size list that is backed by the original array and allows null elements. We cannot add or remove elements from the list, but can modify the elements which updates the original array. `List.of()` returns an immutable List and does not allow null elements (throws `NullPointerException` on creation).
+
+
 
 
 
