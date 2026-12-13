@@ -430,8 +430,20 @@ Polymorphism is one of the fundamental concepts of Object-Oriented Programming (
 
 **Covariant Return Type in Java:** allows an overriding method in a subclass to return a more specific type (a subtype) than the return type declared by the overridden method in the superclass.
 
-**`final` Keyword in Java:** 
+**`final` Keyword in Java:** While inheritance enables us to reuse existing code, sometimes we do need to set limitations on extensibility, `final` helps to achieve this and can be applied to classes, methods, and variables. 
 
+- _Final Classes:_ A `final` class in Java is a class that cannot be extended or inherited by any other class. Methods of a `final` class cannot be overridden. Objects of this class are not immutable - its fields can still be modified unless we also make the fields `private` and `final` and avoid providing setter methods. A `final` class cannot be abstract because `abstract` class is meant to be extended, whereas a `final` class forbids it -using both modifiers together results in a compile-time error.
+- _Final Methods:_ Methods marked as `final` cannot be overridden or hidden by subclasses. Subclasses still inherit the method and can call it normally, but they cannot change its implementation. Overloading is allowed for `final` methods. Constructors cannot be `final` (invalid in Java).
+- _Final Static methods:_ Adding final to a static method prevents subclasses from hiding it by declaring another static method with the exact same signature.
+- _Final Variables:_ Variables marked as `final` can't be reassigned. Once a final variable is initialized, it can't be altered. Final Reference Variables can't be reassigned but the object it refers to is not immutable - properties can be changed.
+- _Final Fields:_ Final fields can be either constants or write-once fields. Any final field must be initialized before the constructor completes. For static final fields, we can initialize them: upon declaration or in the static initializer block. For instance final fields, we can initialize them: upon declaration, in the instance initializer block or in the constructor.
+- _Final Parameters:_ A final parameter can't be changed inside a method.
+
+```java
+public void methodWithFinalArguments(final int x) {
+    x=1; // compiler error
+}
+```
 ---
 
 ### Immutable classes, Inner Classes, Immutable collections, Records, Sealed classes
