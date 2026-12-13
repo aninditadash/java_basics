@@ -340,6 +340,105 @@ public class ArmoredCar extends Car {
 }
 ```
 
+public class HiddenClassMembers {
+    
+    // ===== SUPERCLASS =====
+    static class Parent {
+        // Instance variable
+        public int value = 10;
+        
+        // Static variable
+        public static int staticValue = 100;
+        
+        // Instance method
+        public void display() {
+            System.out.println("Parent's display() - value: " + value);
+        }
+        
+        // Static method
+        public static void staticDisplay() {
+            System.out.println("Parent's staticDisplay() - staticValue: " + staticValue);
+        }
+    }
+    
+    // ===== SUBCLASS =====
+    static class Child extends Parent {
+        // Hidden instance variable
+        public int value = 20;
+        
+        // Hidden static variable
+        public static int staticValue = 200;
+        
+        // Hidden instance method
+        @Override
+        public void display() {
+            System.out.println("Child's display() - value: " + value);
+        }
+        
+        // Hidden static method (not @Override - static methods can't be overridden)
+        public static void staticDisplay() {
+            System.out.println("Child's staticDisplay() - staticValue: " + staticValue);
+        }
+        
+        // Method to demonstrate accessing hidden members
+        public void demonstrateHiddenMembers() {
+            System.out.println("\n--- Instance Variables ---");
+            System.out.println("this.value (Child's instance variable): " + this.value);
+            System.out.println("super.value (Parent's instance variable): " + super.value);
+            
+            System.out.println("\n--- Instance Methods ---");
+            System.out.println("Calling this.display():");
+            this.display();
+            System.out.println("Calling super.display():");
+            super.display();
+            
+            System.out.println("\n--- Static Variables ---");
+            System.out.println("Child.staticValue (Child's static variable): " + Child.staticValue);
+            System.out.println("Parent.staticValue (Parent's static variable): " + Parent.staticValue);
+            System.out.println("staticValue (implicitly Child.staticValue): " + staticValue);
+            
+            System.out.println("\n--- Static Methods ---");
+            System.out.println("Calling Child.staticDisplay():");
+            Child.staticDisplay();
+            System.out.println("Calling Parent.staticDisplay():");
+            Parent.staticDisplay();
+            System.out.println("Calling staticDisplay() (implicitly Child's):");
+            staticDisplay();
+            
+            // This will NOT work - super cannot be used with static members
+            // System.out.println("super.staticValue: " + super.staticValue); // COMPILE ERROR!
+            // super.staticDisplay(); // COMPILE ERROR!
+        }
+    }
+    
+    // ===== MAIN METHOD =====
+    public static void main(String[] args) {
+        System.out.println("========== HIDDEN CLASS MEMBERS DEMONSTRATION ==========\n");
+        
+        Child child = new Child();
+        child.demonstrateHiddenMembers();
+        
+        System.out.println("\n========== KEY POINTS ==========");
+        System.out.println("1. Instance variables can be hidden in subclass");
+        System.out.println("   - Access child's: use 'this.value'");
+        System.out.println("   - Access parent's: use 'super.value'");
+        System.out.println();
+        System.out.println("2. Instance methods can be overridden");
+        System.out.println("   - Access child's: use 'this.display()' or 'display()'");
+        System.out.println("   - Access parent's: use 'super.display()'");
+        System.out.println();
+        System.out.println("3. Static variables can be hidden in subclass");
+        System.out.println("   - Access child's: use 'Child.staticValue'");
+        System.out.println("   - Access parent's: use 'Parent.staticValue'");
+        System.out.println("   - Cannot use 'super' with static members!");
+        System.out.println();
+        System.out.println("4. Static methods can be hidden in subclass");
+        System.out.println("   - Access child's: use 'Child.staticDisplay()'");
+        System.out.println("   - Access parent's: use 'Parent.staticDisplay()'");
+        System.out.println("   - Cannot use 'super' with static members!");
+    }
+}
+
 **Object Type Casting in Java:** the process of converting an object reference of one type into another type within an inheritance hierarchy. Note that casting does not change the underlying object in memory; it only changes the type of the reference variable pointing to it. Two types of object casting: 
 
 - Upcasting: converts a subclass (child) reference to a superclass (parent) reference. Java handles this implicitly without needing parentheses because a subclass _is-a_ type of its superclass. No access to methods specific to the child class; only methods defined in the parent class are accessible.
@@ -447,6 +546,34 @@ public void methodWithFinalArguments(final int x) {
 ---
 
 ### Immutable classes, Inner Classes, Immutable collections, Records, Sealed classes
+
+**Immutable classes:** An immutable class is a blueprint for objects whose state cannot be changed after they are constructed and they are thread-safe. _Rules for Creating a Traditional Immutable Class:_ Declare the class `final` so subclasses cannot override methods and break immutability. Make all fields private and final so they can only be assigned once. Omit all setter methods (provide only getters). Perform defensive copies in the constructor if any field is a mutable object (like java.util.Date or a List) so external changes to the passed reference don't affect the object. Return defensive copies from getters for mutable fields so callers cannot mutate the internal state.
+
+```java
+public final class Order {
+ private final String id;
+ private final List<LineItem> items; // LineItem is itself immutable
+ private final Instant createdAt; // Instant is immutable, no copy needed
+
+ public Order(String id, List<LineItem> items, Instant createdAt) {
+	 this.id = Objects.requireNonNull(id);
+	 this.items = List.copyOf(items); // defensive, unmodifiable copy; rejects nulls
+	 this.createdAt = createdAt;
+ }
+
+ public List<LineItem> items() { return items; } // already unmodifiable, safe to expose
+
+ public Order withItem(LineItem item) { // “wither” instead of a setter
+	 var copy = new ArrayList<>(items);
+	 copy.add(item);
+	 return new Order(id, copy, createdAt);
+ }
+}
+```
+
+**Immutable Collections:** 
+
+
 
 **Inner classes and Static Nested classes:** Java allows us to create a class within a class. It provides a way of grouping elements in a single place which results in organized and readable code. The nested class architecture is divided into two types: nested classes that we declare static are called static nested classes and nested classes that are non-static are called inner classes. Main difference between these two is that the inner classes have access to all members of the enclosing class (including private ones), whereas the static nested classes only have access to static members of the outer class. Static nested classes behave exactly like any other top-level class – but are enclosed in the only class that will access it, to provide better packaging convenience.
 
