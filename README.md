@@ -214,7 +214,7 @@ public class DatabaseConnection {
 
 **POJOs:** Plain Old Java Object - simple, lightweight Java class that is not bound by any special restrictions or tied to external frameworks. Includes private fields with getters and setters, a default no-argument constructor alongside an optional parameterized constructor and often overrides `toString()`, `equals()`, and `hashCode()`. Common Uses: DTOs (Data Transfer Objects) - passing structured data cleanly between different layers of an application or over APIs, Database Entities - mapping database rows to Java objects when working with persistence tools like Hibernate or JPA, Easy Testing - because they lack external dependencies, POJOs are lightweight and straightforward to instantiate and unit test.
 
-**JavaBean:** special type of POJO that follows specific conventions. All JavaBeans are POJOs, but not all POJOs are JavaBeans. Rules for a JavaBean: must implement Serializable interface, must have no-argument constructor, all fields must be private and each property should have corresponding getter and setter methods. These fields must be accessed only through these methods (not directly). This design provides encapsulation and controlled access to object properties.
+**JavaBean:** special type of POJO that follows specific conventions. All JavaBeans are POJOs, but not all POJOs are JavaBeans. Rules for a JavaBean: must implement Serializable interface, must have no-argument constructor, all fields must be private and each property should have corresponding getter and setter methods. These fields must be accessed only through these methods (not directly). This design provides encapsulation and controlled access to object properties. _POJO vs. JavaBean:_ While the terms are often used interchangeably, a JavaBean is a stricter subset of a POJO. Every JavaBean is a POJO, but not every POJO is a JavaBean.
 
 **Packages in Java:** In Java, packages are used to organise classes into `namespaces`. A package is a collection of related classes, interfaces, annotations and enums grouped together into logical units, making it easier to manage and maintain code. This also provides encapsulation - hiding implementation details from other parts of the code. They provide a way to avoid naming conflicts between classes, interfaces, etc. by giving them unique names within a package.
 
@@ -476,9 +476,27 @@ public final class Order {
 
 `Arrays.asList()` vs `List.of()`: `Arrays.asList()` returns a fixed-size list that is backed by the original array and allows null elements. We cannot add or remove elements from the list, but can modify the elements which updates the original array. `List.of()` returns an immutable List and does not allow null elements (throws `NullPointerException` on creation).
 
+**Java Records (Java 16+):** special type of class introduced in Java 16, designed to act as concise, transparent carriers for immutable data and eliminate boilerplate code (constructors, getters, `equals()`, `hashCode()`, or `toString()`) needed for DTOs. Records are immutable by default and are implicitly `final` - Records cannot be extended by other classes, nor can they be declared `abstract`. Java compiler generates: `final` class, `private` `final` fields for every component present in the header, a canonical constructor (public constructor whose signature matches the header components), accessor methods (named `user.username()` not `user.getUsername()`), and implementations for `equals()`, `hashCode()`, and `toString()` based on all header components. _Customizing Records:_ Compact constructors - omit the parameter list and field assignments to easily validate or normalize data before it is assigned.
 
+```java
+public record User(String username, int age) {}
+```
 
-
+```java
+public record User(String username, int age, List<String> permissions) {
+	// Compact constructor for validation and defensive copying
+    public User {
+		if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Username required");
+        }
+        if (age < 0) {
+            throw new IllegalArgumentException("Age cannot be negative");
+        }
+        username = username.trim();
+		permissions = List.copyOf(permissions); // Guarantees deep immutability
+    }
+}
+```
 
 **Inner classes and Static Nested classes:** Java allows us to create a class within a class. It provides a way of grouping elements in a single place which results in organized and readable code. The nested class architecture is divided into two types: nested classes that we declare static are called static nested classes and nested classes that are non-static are called inner classes. Main difference between these two is that the inner classes have access to all members of the enclosing class (including private ones), whereas the static nested classes only have access to static members of the outer class. Static nested classes behave exactly like any other top-level class – but are enclosed in the only class that will access it, to provide better packaging convenience.
 
@@ -606,20 +624,6 @@ Generational ZGC aims to improve application performance, extending the existing
 
 
 **Understanding Memory Leaks in Java:** 
-
-
-
-### **Core Java Questions and Answers**
-
-
-
-**POJO vs. JavaBean:** While the terms are often used interchangeably, a JavaBean is a stricter subset of a POJO. Every JavaBean is a POJO, but not every POJO is a JavaBean.
-
-### **Java Records vs POJOs**
-
-Records are immutable by default. This means that once a record object is created, its values cannot be changed. This can be useful for representing data that should not change once it is created. POJOs, on the other hand, are mutable by default and require additional effort to make them immutable.
-
-https://www.geeksforgeeks.org/java/what-are-java-records-and-how-to-use-them-alongside-constructors-and-methods/
 
 
 
