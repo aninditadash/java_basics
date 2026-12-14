@@ -430,6 +430,17 @@ Polymorphism is one of the fundamental concepts of Object-Oriented Programming (
 
 **Covariant Return Type in Java:** allows an overriding method in a subclass to return a more specific type (a subtype) than the return type declared by the overridden method in the superclass.
 
+__Covariant Return Type:__ 
+
+Covariant return types in Java refer to the ability of an overriding method in a subclass to return a more specific type than the return type of the method it overrides in the superclass. This feature was introduced in Java 5.0. 
+Key principles of covariant return types:
+Subtype Relationship:
+The return type of the overriding method must be a subtype (or the same type) of the return type of the overridden method in the superclass.
+Method Signature:
+The method name and parameter types of the overriding method must be identical to the overridden method. Only the return type can differ, provided it adheres to the subtype rule.
+Non-Primitive Types:
+Covariant return types are applicable only to non-primitive return types (classes, interfaces, arrays, etc.), not to primitive types like int, boolean, char, etc. 
+
 **`final` Keyword in Java:** While inheritance enables us to reuse existing code, sometimes we do need to set limitations on extensibility, `final` helps to achieve this and can be applied to classes, methods, and variables. 
 
 - _Final Classes:_ A `final` class in Java is a class that cannot be extended or inherited by any other class. Methods of a `final` class cannot be overridden. Objects of this class are not immutable - its fields can still be modified unless we also make the fields `private` and `final` and avoid providing setter methods. A `final` class cannot be abstract because `abstract` class is meant to be extended, whereas a `final` class forbids it -using both modifiers together results in a compile-time error.
@@ -500,19 +511,43 @@ public record User(String username, int age, List<String> permissions) {
 
 **Inner classes and Static Nested classes:** Java allows us to create a class within a class. It provides a way of grouping elements in a single place which results in organized and readable code. The nested class architecture is divided into two types: nested classes that we declare static are called static nested classes and nested classes that are non-static are called inner classes. Main difference between these two is that the inner classes have access to all members of the enclosing class (including private ones), whereas the static nested classes only have access to static members of the outer class. Static nested classes behave exactly like any other top-level class – but are enclosed in the only class that will access it, to provide better packaging convenience.
 
+**Sealed Classes & Interfaces (Java 17+):** restrict which other classes or interfaces may extend or implement them. They provide a middle ground between completely open inheritance and locking a class down entirely with `final`, so we get explicit control over inheritance by restricting which classes or interfaces can extend or implement them. 
 
+- To seal a type (class/interface), add the `sealed` modifier to its declaration and use the `permits` clause to explicitly list its direct subtypes.
+- Every permitted subtype must explicitly declare itself as `final` (no further subclassing), `sealed` (restricted further), or `non-sealed` (open to normal extension again).
+- Permitted sub-interfaces must be either `sealed` or `non-sealed` (interfaces cannot be `final`).
+- All permitted types must directly extend or implement the sealed parent.
+- If the sealed type is in a named module, all permitted subtypes must belong to the same module, or they must reside in the exact same package.
+- Sealed classes work with Records.
+- Sealed classes are supported by Reflection API where `java.lang.Class` provides `isSealed()` to check if a type is sealed and `getPermittedSubclasses()` to inspect its allowed direct subtypes at runtime.
 
+```java
+public sealed interface PaymentMethod 
+    permits CreditCard, UpiPayment, BankTransfer {
+    void process(double amount);
+}
 
-__Covariant Return Type:__ 
+// 1. final: Cannot be extended further
+public final class CreditCard implements PaymentMethod {
+    @Override
+    public void process(double amount) { /* ... */ }
+}
 
-Covariant return types in Java refer to the ability of an overriding method in a subclass to return a more specific type than the return type of the method it overrides in the superclass. This feature was introduced in Java 5.0. 
-Key principles of covariant return types:
-Subtype Relationship:
-The return type of the overriding method must be a subtype (or the same type) of the return type of the overridden method in the superclass.
-Method Signature:
-The method name and parameter types of the overriding method must be identical to the overridden method. Only the return type can differ, provided it adheres to the subtype rule.
-Non-Primitive Types:
-Covariant return types are applicable only to non-primitive return types (classes, interfaces, arrays, etc.), not to primitive types like int, boolean, char, etc. 
+// 2. sealed: Continues the restricted hierarchy with its own permits clause
+public sealed class UpiPayment implements PaymentMethod 
+    permits GooglePay, PhonePe {
+    @Override
+    public void process(double amount) { /* ... */ }
+}
+
+// 3. non-sealed: Reopens the hierarchy so any class can extend it
+public non-sealed class BankTransfer implements PaymentMethod {
+    @Override
+    public void process(double amount) { /* ... */ }
+}
+```
+---
+
 
 https://www.geeksforgeeks.org/java/serialization-and-deserialization-in-java/
 https://www.geeksforgeeks.org/java/clone-method-in-java-2/
