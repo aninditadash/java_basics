@@ -554,19 +554,34 @@ public non-sealed class BankTransfer implements PaymentMethod {
 }
 ```
 
-**Object Class in Java:** root of the class hierarchy in Java, every class in Java — whether built-in or user-defined — directly or indirectly inherits from `java.lang.Object`. Core Methods of the Object Class:
+**Object Class in Java:** root of the class hierarchy in Java, every class in Java — whether built-in or user-defined — directly or indirectly inherits from `java.lang.Object`. _`Object` vs. `Objects`:_ `java.lang.Object` is the base class of all objects, whereas `java.util.Objects` (introduced in Java 7) is a utility class containing static helper methods like `Objects.equals()`, `Objects.hash()`, etc and `Objects.requireNonNull()` to avoid NullPointerException. Core Methods of the Object Class:
 
 - `toString()` - returns a string representation of the object. By default, it outputs `ClassName@HexHashCode`.
-- equals(Object obj) - Compares two objects for equality. By default, it checks reference equality (==), meaning whether both references point to the exact same memory location.
-- `hashCode()` - Returns an integer hash value used by hash-based collections like HashMap and HashSet.
-- `clone()` - Creates and returns a shallow copy of the object (requires implementing the Cloneable interface).
-- `finalize()` - Called by the garbage collector before reclaiming an object's memory (deprecated in newer Java versions).
-- `getClass()` (final) - Returns the runtime Class<?> metadata object representing the instance's actual class.
-- `wait()` (final) - Causes the current thread to wait until another thread invokes notify() or notifyAll() on this object.
-- `notify()`(final) - Wakes up a single thread waiting on this object's monitor.
-- `notifyAll()`	(final)	- Wakes up all threads waiting on this object's monitor.
+- `equals(Object obj)` - compares two objects for equality. By default, it checks reference equality (`==`), meaning whether both references point to the exact same memory location.
+- `hashCode()` - returns an integer hash value used by hash-based collections like `HashMap` and `HashSet`.
+- `clone()` - creates and returns a shallow copy of the object (requires implementing the `Cloneable` interface).
+- `finalize()` - called by the garbage collector before reclaiming an object's memory (deprecated in newer Java versions).
+- `getClass()` - returns the runtime `Class<?>` metadata object representing the instance's actual class (final).
+- `wait()` - causes the current thread to wait until another thread invokes `notify()` or `notifyAll()` on this object (final).
+- `notify()` - wakes up a single thread waiting on this object's monitor (final).
+- `notifyAll()`	- Wakes up all threads waiting on this object's monitor (final).
+
+**Why are `getClass()`, `notify()`, `notifyAll()`, and `wait()` marked final in `Object`:** so subclasses cannot override them protecting core JVM guarantees around runtime type identity and thread synchronization. These methods interact directly with the JVM's internal object header, runtime type metadata, and thread monitor mechanics. Allowing subclasses to override them would compromise type safety and thread synchronization guarantees. Also, the notify(), notifyAll(), and wait() have native code implementation.
+
+**Why are `wait()`, `notify()`, and `notifyAll()` defined in `Object` instead of `Thread`:** In Java, locks (monitors) are associated with objects, not threads. A thread acquires a lock on an object, and multiple threads may wait on that same shared object's monitor. Placing these methods in `Object` allows any object to act as a synchronization monitor.
+
+**Difference between `wait()` and `Thread.sleep()`:** `wait()` is an instance method on `Object`, releases the object's monitor lock, and wakes up upon `notify()`/`notifyAll()` or timeout. `sleep()` is a static method on `Thread`, retains all currently held locks, and simply pauses execution for a fixed duration.
+
+**The `equals()` / `hashCode()` Contract:** governs how objects are compared for logical equality and how they behave inside hash-based collections like `HashMap`, `HashSet`, and `Hashtable`. Core Contract Rules: If `a.equals(b)` is true, then `a.hashCode()` == `b.hashCode()` must be true. If `a.hashCode()` == `b.hashCode()`, `a.equals(b)` is not required to be true (this is a hash collision). If `a.equals(b)` is false, their hash codes do not have to be distinct, though distinct values improve hash table performance. Multiple invocations of `hashCode()` on the same object during a single execution must return the same integer, provided no fields used in `equals()` are modified. _Always override `hashCode()` whenever you override `equals()`_. Common Pitfalls to Avoid: Using mutable fields: If an object's fields change after it is inserted into a `HashSet` or used as a `HashMap` key, its hash code changes, making it impossible to retrieve from its original bucket. Using `instanceof `carelessly with inheritance: Mixing `instanceof` across subclasses can violate the symmetry rule (`parent.equals(child)` returns `true`, while `child.equals(parent)` returns `false`).
+
+**What happens if you override `equals()` without overriding `hashCode()`:** breaks the `Object` contract and causes subtle bugs in hash-based collections like `HashMap` and `HashSet`. Contract violation: If `a.equals(b)` is true, Java requires `a.hashCode()` == `b.hashCode()`. Leaving `hashCode()` as the default `Object.hashCode()` usually produces different integers for two distinct instances, even when `equals()` treats them as equal. Different buckets: Hash-based collections first use `hashCode()` to pick a bucket, and only then call `equals()` inside that bucket. Equal objects with different hash codes often land in different buckets, so `equals()` never even gets called between them. Consequences: Duplicate entries in `HashSet` - adding two equal objects can insert both if they hash to different buckets. Failed lookups in `HashMap` - Calling `map.get(key)` or `map.containsKey(key)` with a newly created equal key can return `null` or `false` because it searches the wrong bucket (Details - https://www.baeldung.com/java-equals-hashcode-contracts).
+
+IMPLEMENT THE EXAMPLE CODES
 
 
+<Object class demo java_objects>
+
+also include equals/hashcode contract example
 
 ```java
 import java.util.Objects;
@@ -607,9 +622,7 @@ public class Main {
 }
 ```
 
-
 ---
-
 
 https://www.geeksforgeeks.org/java/serialization-and-deserialization-in-java/
 https://www.geeksforgeeks.org/java/clone-method-in-java-2/
@@ -633,33 +646,33 @@ and Execution Engine. It is an abstract computing machine with its own instructi
 
 Initial tasks of the JVM includes loading, verifying and linking the bytecode. Class loaders handle these tasks. Class loader is an object that is responsible for loading classes dynamically to the JVM during runtime, hence JVM doesn't need to know about the underlying file systems to run Java programs. They're also part of the JRE. Also, class loaders load the Java classes into memory (JVM) only when the application requires them. The Java run-time supports three built-in class loaders: (_How Class Loaders Work:_ https://www.baeldung.com/java-classloaders.)
 
-- __Bootstrap class loader:__ JVM's built-in class loader, represented as null. Instance of `java.lang.ClassLoader` loads Java classes. Bootstrap/Primordial class loader loads the JDK internal classes. Bootstrap class loader serves as the parent of all the other ClassLoader instances. It is part of the core JVM and is written in native code.
-- __Platform class loader:__ Loads the platform classes, which include the Java SE platform APIs, their implementation classes, and JDK-specific run-time classes. The platform class loader is the parent of the system class loader.
-- __System class loader:__ Also known as application class loader, takes care of loading all the application-level classes into the JVM. It loads files found in the classpath environment variable, -classpath, or -cp command line option.
+- Bootstrap class loader: JVM's built-in class loader, represented as null. Instance of `java.lang.ClassLoader` loads Java classes. Bootstrap/Primordial class loader loads the JDK internal classes. Bootstrap class loader serves as the parent of all the other ClassLoader instances. It is part of the core JVM and is written in native code.
+- Platform class loader: Loads the platform classes, which include the Java SE platform APIs, their implementation classes, and JDK-specific run-time classes. The platform class loader is the parent of the system class loader.
+- System class loader: Also known as application class loader, takes care of loading all the application-level classes into the JVM. It loads files found in the classpath environment variable, -classpath, or -cp command line option.
 
 #### **JVM Run-Time Data Areas**
 
 JVM defines various memory areas to execute a Java program. These are used during runtime and are known as run-time data areas. Some of these areas are created on the JVM start-up and destroyed when the JVM exits while some are created when a thread is created and destroyed when a thread exits. So, JVM is responsible for allocating and deallocating memory for Java programs.
 
-__Heap Area:__ Area of memory where objects are allocated. Each object is allocated on the heap and its memory is reclaimed by GC when it is no longer being used. JVM creates heap area as soon as it starts up. All JVM threads share this area. Memory for heap area does not need to be contiguous. Basically, GC has three phases to reclaim memory from objects viz. two minor GC and one major GC _(Refer Lifecyle of an Object)_.
+- Heap Area: Area of memory where objects are allocated. Each object is allocated on the heap and its memory is reclaimed by GC when it is no longer being used. JVM creates heap area as soon as it starts up. All JVM threads share this area. Memory for heap area does not need to be contiguous. Basically, GC has three phases to reclaim memory from objects viz. two minor GC and one major GC _(Refer Lifecyle of an Object)_.
 
-__Stack Area:__ Area of memory where local variables and method calls are stored. When a method is called, a new stack frame is created on the stack, which contains the method's local variables and parameters. When the method returns, the stack frame is removed from the stack. JVM creates the stack area whenever it creates a new thread, so this area is private for each thread. Memory for JVM stack does not need to be contiguous.
+- Stack Area: Area of memory where local variables and method calls are stored. When a method is called, a new stack frame is created on the stack, which contains the method's local variables and parameters. When the method returns, the stack frame is removed from the stack. JVM creates the stack area whenever it creates a new thread, so this area is private for each thread. Memory for JVM stack does not need to be contiguous.
 
-__Method Area:__ Basically, method area is analogous to the storage area for compiled code. It stores structures such as run-time constant pool, field and method data, the code for methods and constructors as well as class definitions. JVM stores these structure for each and every class. This area is also known as permanent generation space (PermGen), is created when the JVM starts up. The memory for this area does not need to be contiguous. All the JVM threads share this memory area.
+- Method Area: Basically, method area is analogous to the storage area for compiled code. It stores structures such as run-time constant pool, field and method data, the code for methods and constructors as well as class definitions. JVM stores these structure for each and every class. This area is also known as permanent generation space (PermGen), is created when the JVM starts up. The memory for this area does not need to be contiguous. All the JVM threads share this memory area.
 
-__PC Registers:__ Each JVM thread has a separate PC Register which stores the address of the currently executing instruction. If the currently executing instruction is a part of the native method then this value is undefined.
+- PC Registers: Each JVM thread has a separate PC Register which stores the address of the currently executing instruction. If the currently executing instruction is a part of the native method then this value is undefined.
 
-__Native method stacks:__ Native methods are those which are written in languages other than Java. Native method stacks are also known as `C stacks`. They store the native method information. Whenever the native methods are compiled into machine codes, they usually use a native method stack to keep track of their state. JVM creates these stacks whenever it creates a new thread. And thus JVM threads don’t share this area.
+- Native method stacks: Native methods are those which are written in languages other than Java. Native method stacks are also known as `C stacks`. They store the native method information. Whenever the native methods are compiled into machine codes, they usually use a native method stack to keep track of their state. JVM creates these stacks whenever it creates a new thread. And thus JVM threads don’t share this area.
 
 #### **Execution Engine:**
 
 Execution engine executes the instructions using information present in the memory areas. It has three parts:
 
-__Interpreter:__  Once classloaders load and verify bytecode, the interpreter executes the bytecode line by line. This execution is quite slow. Disadvantage of interpreter is that when one method is called multiple times, every time new interpretation is required. However, JVM uses JIT Compiler to mitigate this disadvantage.
+- Interpreter:  Once classloaders load and verify bytecode, the interpreter executes the bytecode line by line. This execution is quite slow. Disadvantage of interpreter is that when one method is called multiple times, every time new interpretation is required. However, JVM uses JIT Compiler to mitigate this disadvantage.
 
-__Just-In-Time (JIT) Compiler:__ JIT compiler compiles the bytecode of the often-called methods into native code at run-time. Hence it is responsible for the optimization of the Java programs. JVM automatically monitors which methods are being executed. Once a method becomes eligible for JIT compilation, it is scheduled for compilation into machine code. This method is then known as a hot method. This compilation into machine code happens on a separate JVM thread. As a result, it does not interrupt the execution of the current program. After compilation into machine code, it runs faster.
+- Just-In-Time (JIT) Compiler: JIT compiler compiles the bytecode of the often-called methods into native code at run-time. Hence it is responsible for the optimization of the Java programs. JVM automatically monitors which methods are being executed. Once a method becomes eligible for JIT compilation, it is scheduled for compilation into machine code. This method is then known as a hot method. This compilation into machine code happens on a separate JVM thread. As a result, it does not interrupt the execution of the current program. After compilation into machine code, it runs faster.
 
-__Garbage Collector:__ Java takes care of memory management using Garbage Collection. It's a process of looking at heap memory, identifying which objects are in use and which are not, and finally deleting unused objects. GC is a daemon thread. It can be called explicitly using `System.gc()` method, however, it won't be executed immediately and the JVM decides when to invoke GC.
+- Garbage Collector: Java takes care of memory management using Garbage Collection. It's a process of looking at heap memory, identifying which objects are in use and which are not, and finally deleting unused objects. GC is a daemon thread. It can be called explicitly using `System.gc()` method, however, it won't be executed immediately and the JVM decides when to invoke GC.
 
 ---
 
@@ -722,5 +735,5 @@ Generational ZGC aims to improve application performance, extending the existing
 
 **Understanding Memory Leaks in Java:** 
 
-
+**Why was `finalize()` deprecated in Java 9 and marked for removal:** `finalize()` has unpredictable execution timing, severely degrades garbage collection performance, can "resurrect" dead objects by reassigning `this` to a static reference, and swallows uncaught exceptions. Modern Java uses `try-with-resources` (`AutoCloseable`) and `java.lang.ref.Cleaner` instead.
 
