@@ -212,6 +212,13 @@ public class DatabaseConnection {
 
 **Access Modifiers:** are used to enforce the level of accessibility or visibility of the variables, classes, and methods within a class or package. Types: `public` - accessible from anywhere, inside any class or package. `private` - accessible inside class where it is declared. `protected` - accessible by classes in package and subclasses inside or outside the package. `default` - this modifier is not defined explicitly (), accessible within the same package but not outside the package (also called package-private).
 
+| Modifier | Same Class | Same Package | Subclass (Different Package) | Other Classes (Different Package) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`private`** | Yes | No | No | No |
+| **`default`** *(no keyword)* | Yes | Yes | No | No |
+| **`protected`** | Yes | Yes | Yes | No |
+| **`public`** | Yes | Yes | Yes | Yes |
+
 **POJOs:** Plain Old Java Object - simple, lightweight Java class that is not bound by any special restrictions or tied to external frameworks. Includes private fields with getters and setters, a default no-argument constructor alongside an optional parameterized constructor and often overrides `toString()`, `equals()`, and `hashCode()`. Common Uses: DTOs (Data Transfer Objects) - passing structured data cleanly between different layers of an application or over APIs, Database Entities - mapping database rows to Java objects when working with persistence tools like Hibernate or JPA, Easy Testing - because they lack external dependencies, POJOs are lightweight and straightforward to instantiate and unit test.
 
 **JavaBean:** special type of POJO that follows specific conventions. All JavaBeans are POJOs, but not all POJOs are JavaBeans. Rules for a JavaBean: must implement Serializable interface, must have no-argument constructor, all fields must be private and each property should have corresponding getter and setter methods. These fields must be accessed only through these methods (not directly). This design provides encapsulation and controlled access to object properties. _POJO vs. JavaBean:_ While the terms are often used interchangeably, a JavaBean is a stricter subset of a POJO. Every JavaBean is a POJO, but not every POJO is a JavaBean.
@@ -457,7 +464,7 @@ public void methodWithFinalArguments(final int x) {
 ```
 ---
 
-### Immutable classes, Inner Classes, Immutable collections, Records, Sealed classes
+### Immutable classes, Inner Classes, Immutable collections, Records, Sealed classes, Object Class
 
 **Immutable classes:** An immutable class is a blueprint for objects whose state cannot be changed after they are constructed and they are thread-safe. _Rules for Creating a Traditional Immutable Class:_ Declare the class `final` so subclasses cannot override methods and break immutability. Make all fields private and final so they can only be assigned once. Omit all setter methods (provide only getters). Perform defensive copies in the constructor if any field is a mutable object (like java.util.Date or a List) so external changes to the passed reference don't affect the object. Return defensive copies from getters for mutable fields so callers cannot mutate the internal state.
 
@@ -546,6 +553,61 @@ public non-sealed class BankTransfer implements PaymentMethod {
     public void process(double amount) { /* ... */ }
 }
 ```
+
+**Object Class in Java:** root of the class hierarchy in Java, every class in Java — whether built-in or user-defined — directly or indirectly inherits from `java.lang.Object`. Core Methods of the Object Class:
+
+- `toString()` - returns a string representation of the object. By default, it outputs `ClassName@HexHashCode`.
+- equals(Object obj) - Compares two objects for equality. By default, it checks reference equality (==), meaning whether both references point to the exact same memory location.
+- `hashCode()` - Returns an integer hash value used by hash-based collections like HashMap and HashSet.
+- `clone()` - Creates and returns a shallow copy of the object (requires implementing the Cloneable interface).
+- `finalize()` - Called by the garbage collector before reclaiming an object's memory (deprecated in newer Java versions).
+- `getClass()` (final) - Returns the runtime Class<?> metadata object representing the instance's actual class.
+- `wait()` (final) - Causes the current thread to wait until another thread invokes notify() or notifyAll() on this object.
+- `notify()`(final) - Wakes up a single thread waiting on this object's monitor.
+- `notifyAll()`	(final)	- Wakes up all threads waiting on this object's monitor.
+
+
+
+```java
+import java.util.Objects;
+
+class Student {
+    private final int id;
+    private final String name;
+
+    public Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{id=" + id + ", name='" + name + "'}";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Student student = (Student) o;
+        return id == student.id && Objects.equals(name, student.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+       Student s = new Student(1, "John Doe");
+        System.out.println(s);
+    }
+}
+```
+
+
 ---
 
 
