@@ -579,51 +579,44 @@ public non-sealed class BankTransfer implements PaymentMethod {
 
 **What happens if you override `equals()` without overriding `hashCode()`:** breaks the `Object` contract and causes subtle bugs in hash-based collections like `HashMap` and `HashSet`. Contract violation: If `a.equals(b)` is true, Java requires `a.hashCode()` == `b.hashCode()`. Leaving `hashCode()` as the default `Object.hashCode()` usually produces different integers for two distinct instances, even when `equals()` treats them as equal. Different buckets: Hash-based collections first use `hashCode()` to pick a bucket, and only then call `equals()` inside that bucket. Equal objects with different hash codes often land in different buckets, so `equals()` never even gets called between them. Consequences: Duplicate entries in `HashSet` - adding two equal objects can insert both if they hash to different buckets. Failed lookups in `HashMap` - Calling `map.get(key)` or `map.containsKey(key)` with a newly created equal key can return `null` or `false` because it searches the wrong bucket (Details - https://www.baeldung.com/java-equals-hashcode-contracts).
 
-IMPLEMENT THE EXAMPLE CODES
+Critical Edge Cases: 
+Edge Case A: Mutable Fields Used in hashCode()
 
+If you mutate a field used in hashCode() after inserting the object into a HashSet or HashMap, the object becomes "lost" in the wrong bucket.
+Rule of thumb: Only use final (immutable) fields in equals() and hashCode().
 
-<Object class demo java_objects>
+Edge Case B: Inheritance Breaking Symmetry
 
-also include equals/hashcode contract example
+Using instanceof across an inheritance hierarchy can violate the equals() symmetry contract (a.equals(b) must equal b.equals(a)).
 
-```java
-import java.util.Objects;
-
-class Student {
-    private final int id;
-    private final String name;
-
-    public Student(int id, String name) {
-        this.id = id;
-        this.name = name;
-    }
-
-    @Override
-    public String toString() {
-        return "Student{id=" + id + ", name='" + name + "'}";
-    }
+class MutableKey {
+    String tag;
+    MutableKey(String tag) { this.tag = tag; }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Student student = (Student) o;
-        return id == student.id && Objects.equals(name, student.name);
+        return (o instanceof MutableKey k) && Objects.equals(tag, k.tag);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name);
+        return Objects.hash(tag);
     }
 }
 
-public class Main {
+public class MutableTrap {
     public static void main(String[] args) {
-       Student s = new Student(1, "John Doe");
-        System.out.println(s);
+        Set<MutableKey> set = new HashSet<>();
+        MutableKey key = new MutableKey("v1");
+        set.add(key);
+
+        key.tag = "v2"; // Mutates hashCode after insertion!
+
+        System.out.println(set.contains(key)); // false (Even for the exact same reference!)
+        set.remove(key);                       // Fails to remove it (memory leak)
+        System.out.println(set.size());        // 1
     }
 }
-```
 
 ---
 
