@@ -575,48 +575,12 @@ public non-sealed class BankTransfer implements PaymentMethod {
 
 **Difference between `wait()` and `Thread.sleep()`:** `wait()` is an instance method on `Object`, releases the object's monitor lock, and wakes up upon `notify()`/`notifyAll()` or timeout. `sleep()` is a static method on `Thread`, retains all currently held locks, and simply pauses execution for a fixed duration.
 
-**The `equals()` / `hashCode()` Contract:** governs how objects are compared for logical equality and how they behave inside hash-based collections like `HashMap`, `HashSet`, and `Hashtable`. Core Contract Rules: If `a.equals(b)` is true, then `a.hashCode()` == `b.hashCode()` must be true. If `a.hashCode()` == `b.hashCode()`, `a.equals(b)` is not required to be true (this is a hash collision). If `a.equals(b)` is false, their hash codes do not have to be distinct, though distinct values improve hash table performance. Multiple invocations of `hashCode()` on the same object during a single execution must return the same integer, provided no fields used in `equals()` are modified. _Always override `hashCode()` whenever you override `equals()`_. Common Pitfalls to Avoid: Using mutable fields: If an object's fields change after it is inserted into a `HashSet` or used as a `HashMap` key, its hash code changes, making it impossible to retrieve from its original bucket. Using `instanceof `carelessly with inheritance: Mixing `instanceof` across subclasses can violate the symmetry rule (`parent.equals(child)` returns `true`, while `child.equals(parent)` returns `false`).
+**The `equals()` / `hashCode()` Contract:** governs how objects are compared for logical equality and how they behave inside hash-based collections like `HashMap`, `HashSet`, and `Hashtable`. Core Contract Rules: If `a.equals(b)` is true, then `a.hashCode()` == `b.hashCode()` must be true. If `a.hashCode()` == `b.hashCode()`, `a.equals(b)` is not required to be true (this is a hash collision). If `a.equals(b)` is false, their hash codes do not have to be distinct, though distinct values improve hash table performance. Multiple invocations of `hashCode()` on the same object during a single execution must return the same integer, provided no fields used in `equals()` are modified. _Always override `hashCode()` whenever you override `equals()`_. Critical Edge Cases: 
+
+- Mutable Fields Used in `hashCode()`: If an object's fields change after it is inserted into a `HashSet` or used as a `HashMap` key, its hash code changes, making it impossible to retrieve from its original bucket. _Rule of thumb:_ Only use `final` (immutable) fields in `equals()` and `hashCode()`.
+- Inheritance Breaking Symmetry: Using `instanceof` across an inheritance hierarchy can violate the `equals()` symmetry contract (`a.equals(b)` must equal `b.equals(a)`) because `parent.equals(child)` returns `true`, while `child.equals(parent)` returns `false`.
 
 **What happens if you override `equals()` without overriding `hashCode()`:** breaks the `Object` contract and causes subtle bugs in hash-based collections like `HashMap` and `HashSet`. Contract violation: If `a.equals(b)` is true, Java requires `a.hashCode()` == `b.hashCode()`. Leaving `hashCode()` as the default `Object.hashCode()` usually produces different integers for two distinct instances, even when `equals()` treats them as equal. Different buckets: Hash-based collections first use `hashCode()` to pick a bucket, and only then call `equals()` inside that bucket. Equal objects with different hash codes often land in different buckets, so `equals()` never even gets called between them. Consequences: Duplicate entries in `HashSet` - adding two equal objects can insert both if they hash to different buckets. Failed lookups in `HashMap` - Calling `map.get(key)` or `map.containsKey(key)` with a newly created equal key can return `null` or `false` because it searches the wrong bucket (Details - https://www.baeldung.com/java-equals-hashcode-contracts).
-
-Critical Edge Cases: 
-Edge Case A: Mutable Fields Used in hashCode()
-
-If you mutate a field used in hashCode() after inserting the object into a HashSet or HashMap, the object becomes "lost" in the wrong bucket.
-Rule of thumb: Only use final (immutable) fields in equals() and hashCode().
-
-Edge Case B: Inheritance Breaking Symmetry
-
-Using instanceof across an inheritance hierarchy can violate the equals() symmetry contract (a.equals(b) must equal b.equals(a)).
-
-class MutableKey {
-    String tag;
-    MutableKey(String tag) { this.tag = tag; }
-
-    @Override
-    public boolean equals(Object o) {
-        return (o instanceof MutableKey k) && Objects.equals(tag, k.tag);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(tag);
-    }
-}
-
-public class MutableTrap {
-    public static void main(String[] args) {
-        Set<MutableKey> set = new HashSet<>();
-        MutableKey key = new MutableKey("v1");
-        set.add(key);
-
-        key.tag = "v2"; // Mutates hashCode after insertion!
-
-        System.out.println(set.contains(key)); // false (Even for the exact same reference!)
-        set.remove(key);                       // Fails to remove it (memory leak)
-        System.out.println(set.size());        // 1
-    }
-}
 
 ---
 
