@@ -466,11 +466,40 @@ public void methodWithFinalArguments(final int x) {
     x=1; // compiler error
 }
 ```
+
 ---
 
-### Enums in Java
+### Enums in Java (Java 5)
 
+An enum (short for enumeration) is a special data type used to define a fixed set of named constants. Instead of relying on raw numbers or strings, enums provide compile-time type safety and make code easier to read. Internally, Java compiles enums into full classes that implicitly extend `java.lang.Enum`. Like standard classes, enums can contain instance variables, private constructors, and methods. Enums cannot extend other classes or be subclassed, though they can implement interfaces. Each constant is a `public` `static` `final` instance created once when the enum loads, allowing safe comparison using `==`. Built-in Methods:
 
+- `values()` — Returns an array of all enum constants in declaration order.
+- `valueOf(String name)` — Converts a matching string into its corresponding enum constant.
+- `name()` — Returns the exact name of the constant as a String.
+- `ordinal()` — Returns the zero-based position of the constant in its declaration.
+
+**Abstract methods inside enums (constant-specific behavior):** Declaring an `abstract` method inside a Java enum forces every single constant to provide its own implementation, allowing each enum value to execute distinct behavior without needing `switch` or `if-else` statements. When an enum contains an abstract method, the Java compiler treats the base enum as an abstract class and generates an anonymous subclass for each constant. Because every constant must override the abstract method, the compiler guarantees at compile time that you will never forget to define behavior when adding a new constant later.
+
+```java
+public enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Day today = Day.FRIDAY;
+
+        // Works cleanly inside switch statements
+        switch (today) {
+            case MONDAY -> System.out.println("Start of the workweek.");
+            case FRIDAY -> System.out.println("Almost the weekend!");
+            default -> System.out.println("Midweek day.");
+        }
+    }
+}
+```
+
+IMPLEMENT Code example on Enums from chatgpt and from the practice examples:
 
 ---
 
@@ -872,3 +901,16 @@ Generational ZGC aims to improve application performance, extending the existing
 https://www.geeksforgeeks.org/java/serialization-and-deserialization-in-java/
 https://www.geeksforgeeks.org/java/clone-method-in-java-2/
 https://www.geeksforgeeks.org/java/reflection-in-java/
+
+
+
+## Collections in Java
+
+### `EnumSet` and `EnumMap` for high-performance collections
+
+
+
+
+
+
+
