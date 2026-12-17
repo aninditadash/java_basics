@@ -494,6 +494,8 @@ public final class Order {
 }
 ```
 
+---
+
 **Immutable Collections:** Java 9 introduced factory methods to easily create immutable collections, namely `List.of()`, `Set.of()`, and `Map.of()`. Any attempt to add (`add()`), remove (`remove()`), or modify (`put()`) elements in these collections after their creation will result in `UnsupportedOperationException`.  Use `List.copyOf()`, `Set.copyOf()`, or `Map.copyOf()` to create an immutable copy of an existing collection. Changes to the original collection will not affect the copy. Since their state cannot change, are thread-safe. 
 
 `Arrays.asList()` vs `List.of()`: `Arrays.asList()` returns a fixed-size list that is backed by the original array and allows null elements. We cannot add or remove elements from the list, but can modify the elements which updates the original array. `List.of()` returns an immutable List and does not allow null elements (throws `NullPointerException` on creation).
@@ -520,7 +522,106 @@ public record User(String username, int age, List<String> permissions) {
 }
 ```
 
-**Inner classes and Static Nested classes:** Java allows us to create a class within a class. It provides a way of grouping elements in a single place which results in organized and readable code. The nested class architecture is divided into two types: nested classes that we declare static are called static nested classes and nested classes that are non-static are called inner classes. Main difference between these two is that the inner classes have access to all members of the enclosing class (including private ones), whereas the static nested classes only have access to static members of the outer class. Static nested classes behave exactly like any other top-level class – but are enclosed in the only class that will access it, to provide better packaging convenience.
+---
+
+**Inner classes and Static Nested classes:** In Java, nested classes are divided into two categories: non-static nested classes (called Inner Classes) and static nested classes. Primary difference is whether the nested class holds an implicit reference to an instance of its enclosing outer class. _Rule of Thumb:_ Prefer a static nested class by default unless the nested class genuinely needs direct access to the enclosing instance's fields or methods. This avoids unnecessary memory overhead and prevents accidental memory leaks.
+
+- Inner Classes (Non-Static): associated with an instance of its enclosing class. Because it lives inside an instance, it has direct access to all members (fields and methods) of the outer class, even if they are marked `private`. Create an instance of the outer class before instantiating the inner class. _Memory Implication:_ Every inner class instance holds a hidden reference (`OuterClass.this`) to the outer object that created it. If an inner class object outlives the outer object, it can prevent the outer object from being garbage collected, causing a memory leak. _Subtypes of Inner Classes:_ Local classes (defined inside a method), and Anonymous classes (defined and instantiated on the fly).
+
+- Static Nested Classes: A static nested class is associated with the outer class itself, not with any specific instance. Behaviorally, it is identical to a top-level class that has been nested inside another class purely for packaging convenience and logical grouping. It can only access static members of the outer class directly. To access instance members of the outer class, it must do so through an explicit object reference. Instantiate it directly without creating an instance of the outer class. Widely used in the Builder Design Pattern (e.g., `User.Builder`) or for helper data structures like `Node` inside a `LinkedList` or `HashMap`.
+
+```java
+class Outer {
+	private static String staticOuterField = "Static Outer Data";
+    private String instanceOuterField = "Outer Data";
+
+    class Inner {
+        void display() {
+            // Directly accesses private member of Outer
+            System.out.println("Accessing: " + instanceOuterField);
+        }
+    }
+
+	static class StaticNested {
+        void display() {
+            // Can access static members directly
+            System.out.println("Accessing: " + staticOuterField);
+            
+            // Compilation Error: Cannot make a static reference to non-static field
+            // System.out.println(instanceOuterField); 
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Outer outer = new Outer();
+        // Requires the outer instance to create the inner instance
+        Outer.Inner inner = outer.new Inner();
+        inner.display();
+
+		// No Outer instance required
+        Outer.StaticNested nested = new Outer.StaticNested();
+        nested.display();
+    }
+}
+```
+
+**Why are static nested classes preferred over non-static inner classes in standard frameworks (like `HashMap.Node` or the Builder pattern)?** • Memory efficiency: non-static inner class carries a hidden synthetic reference (`this$0`) to its outer class instance, which increases its memory footprint. Leak prevention: If an inner class instance is passed to a long-lived thread or cache, it prevents the outer class instance from being garbage collected, causing a memory leak. Static nested classes have an independent lifecycle.
+
+**Can a top-level class be declared `static` in Java?** No. Declaring a top-level class as `static` causes a compilation error (modifier static not allowed here). `static` keyword on a class makes sense in the context of nesting, where it tells the compiler not to bind the nested class to an instance of the enclosing class.
+
+**Why must local variables accessed inside a local or anonymous inner class be final or "effectively final"?** Local variables live on the stack and are destroyed when the method finishes executing. However, an instance of an inner class lives on the heap and can outlive the method call. To make this work, Java copies the value of the local variable into the inner class instance at creation time. Forcing the variable to be final or effectively final guarantees that the copied value never goes out of sync with the original variable.
+
+**How do you resolve variable shadowing if an outer class, an inner class, and a method parameter all share the same variable name (x)?** `x` refers to the local method parameter. `this.x` refers to the inner class's instance variable. `Outer.this.x` refers to the outer class's instance variable.
+
+**Can a non-static inner class declare static fields or methods?** Prior to Java 16, non-static inner classes could only declare static final compile-time constants and static methods and non-final static fields were forbidden. Java 16 introduced non-static inner classes are allowed to declare static members, including static methods and fields.
+
+**Can an interface contain a nested class, and if so, is it static or non-static?** Yes, and it is implicitly static. Any class or interface nested inside an interface is automatically public and static, even if those keywords are omitted, because an interface cannot be instantiated on its own.
+
+**Extending a non-static inner class:** If a class extends a non-static inner class, its constructor must explicitly invoke outerInstance.super(). Because `Inner` cannot exist without an `Outer` instance, the subclass constructor needs an explicit `Outer` reference to pass up to the superclass constructor. Without `outer.super()`, the code will fail to compile.
+
+```java
+class Outer {
+    class Inner {
+        void greet() { System.out.println("Hello"); }
+    }
+}
+
+public class Test extends Outer.Inner {
+    public Test(Outer outer) {
+        outer.super(); // Crucial line!
+    }
+}
+```
+
+IMPLEMENT Code example on Inner class: 
+
+```java
+class Outer {
+    class Inner {
+        void greet() { System.out.println("Hello"); }
+    }
+}
+
+class Test extends Outer.Inner {
+    public Test(Outer outer) {
+        outer.super(); // Crucial line!
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+      Outer outer = new Outer();
+      Outer.Inner inner = outer.new Inner();
+      Test test = new Test(outer);
+      test.greet();
+    }
+}
+```
+
+
+---
 
 **Sealed Classes & Interfaces (Java 17+):** restrict which other classes or interfaces may extend or implement them. They provide a middle ground between completely open inheritance and locking a class down entirely with `final`, so we get explicit control over inheritance by restricting which classes or interfaces can extend or implement them. 
 
@@ -570,24 +671,18 @@ public non-sealed class BankTransfer implements PaymentMethod {
 - `notify()` - wakes up a single thread waiting on this object's monitor (final).
 - `notifyAll()`	- Wakes up all threads waiting on this object's monitor (final).
 
-**Why are `getClass()`, `notify()`, `notifyAll()`, and `wait()` marked final in `Object`:** so subclasses cannot override them protecting core JVM guarantees around runtime type identity and thread synchronization. These methods interact directly with the JVM's internal object header, runtime type metadata, and thread monitor mechanics. Allowing subclasses to override them would compromise type safety and thread synchronization guarantees. Also, the notify(), notifyAll(), and wait() have native code implementation.
+**Why are `getClass()`, `notify()`, `notifyAll()`, and `wait()` marked final in `Object`?** so subclasses cannot override them protecting core JVM guarantees around runtime type identity and thread synchronization. These methods interact directly with the JVM's internal object header, runtime type metadata, and thread monitor mechanics. Allowing subclasses to override them would compromise type safety and thread synchronization guarantees. Also, the notify(), notifyAll(), and wait() have native code implementation.
 
-**Why are `wait()`, `notify()`, and `notifyAll()` defined in `Object` instead of `Thread`:** In Java, locks (monitors) are associated with objects, not threads. A thread acquires a lock on an object, and multiple threads may wait on that same shared object's monitor. Placing these methods in `Object` allows any object to act as a synchronization monitor.
+**Why are `wait()`, `notify()`, and `notifyAll()` defined in `Object` instead of `Thread`?** In Java, locks (monitors) are associated with objects, not threads. A thread acquires a lock on an object, and multiple threads may wait on that same shared object's monitor. Placing these methods in `Object` allows any object to act as a synchronization monitor.
 
-**Difference between `wait()` and `Thread.sleep()`:** `wait()` is an instance method on `Object`, releases the object's monitor lock, and wakes up upon `notify()`/`notifyAll()` or timeout. `sleep()` is a static method on `Thread`, retains all currently held locks, and simply pauses execution for a fixed duration.
+**What is the difference between `wait()` and `Thread.sleep()`?** `wait()` is an instance method on `Object`, releases the object's monitor lock, and wakes up upon `notify()`/`notifyAll()` or timeout. `sleep()` is a static method on `Thread`, retains all currently held locks, and simply pauses execution for a fixed duration.
 
 **The `equals()` / `hashCode()` Contract:** governs how objects are compared for logical equality and how they behave inside hash-based collections like `HashMap`, `HashSet`, and `Hashtable`. Core Contract Rules: If `a.equals(b)` is true, then `a.hashCode()` == `b.hashCode()` must be true. If `a.hashCode()` == `b.hashCode()`, `a.equals(b)` is not required to be true (this is a hash collision). If `a.equals(b)` is false, their hash codes do not have to be distinct, though distinct values improve hash table performance. Multiple invocations of `hashCode()` on the same object during a single execution must return the same integer, provided no fields used in `equals()` are modified. _Always override `hashCode()` whenever you override `equals()`_. Critical Edge Cases: 
 
 - Mutable Fields Used in `hashCode()`: If an object's fields change after it is inserted into a `HashSet` or used as a `HashMap` key, its hash code changes, making it impossible to retrieve from its original bucket. _Rule of thumb:_ Only use `final` (immutable) fields in `equals()` and `hashCode()`.
 - Inheritance Breaking Symmetry: Using `instanceof` across an inheritance hierarchy can violate the `equals()` symmetry contract (`a.equals(b)` must equal `b.equals(a)`) because `parent.equals(child)` returns `true`, while `child.equals(parent)` returns `false`.
 
-**What happens if you override `equals()` without overriding `hashCode()`:** breaks the `Object` contract and causes subtle bugs in hash-based collections like `HashMap` and `HashSet`. Contract violation: If `a.equals(b)` is true, Java requires `a.hashCode()` == `b.hashCode()`. Leaving `hashCode()` as the default `Object.hashCode()` usually produces different integers for two distinct instances, even when `equals()` treats them as equal. Different buckets: Hash-based collections first use `hashCode()` to pick a bucket, and only then call `equals()` inside that bucket. Equal objects with different hash codes often land in different buckets, so `equals()` never even gets called between them. Consequences: Duplicate entries in `HashSet` - adding two equal objects can insert both if they hash to different buckets. Failed lookups in `HashMap` - Calling `map.get(key)` or `map.containsKey(key)` with a newly created equal key can return `null` or `false` because it searches the wrong bucket (Details - https://www.baeldung.com/java-equals-hashcode-contracts).
-
----
-
-https://www.geeksforgeeks.org/java/serialization-and-deserialization-in-java/
-https://www.geeksforgeeks.org/java/clone-method-in-java-2/
-https://www.geeksforgeeks.org/java/reflection-in-java/
+**What happens if you override `equals()` without overriding `hashCode()`?** breaks the `Object` contract and causes subtle bugs in hash-based collections like `HashMap` and `HashSet`. Contract violation: If `a.equals(b)` is true, Java requires `a.hashCode()` == `b.hashCode()`. Leaving `hashCode()` as the default `Object.hashCode()` usually produces different integers for two distinct instances, even when `equals()` treats them as equal. Different buckets: Hash-based collections first use `hashCode()` to pick a bucket, and only then call `equals()` inside that bucket. Equal objects with different hash codes often land in different buckets, so `equals()` never even gets called between them. Consequences: Duplicate entries in `HashSet` - adding two equal objects can insert both if they hash to different buckets. Failed lookups in `HashMap` - Calling `map.get(key)` or `map.containsKey(key)` with a newly created equal key can return `null` or `false` because it searches the wrong bucket (Details - https://www.baeldung.com/java-equals-hashcode-contracts).
 
 
 ## **Java Development Environment** 
@@ -698,3 +793,9 @@ Generational ZGC aims to improve application performance, extending the existing
 
 **Why was `finalize()` deprecated in Java 9 and marked for removal:** `finalize()` has unpredictable execution timing, severely degrades garbage collection performance, can "resurrect" dead objects by reassigning `this` to a static reference, and swallows uncaught exceptions. Modern Java uses `try-with-resources` (`AutoCloseable`) and `java.lang.ref.Cleaner` instead.
 
+
+
+
+https://www.geeksforgeeks.org/java/serialization-and-deserialization-in-java/
+https://www.geeksforgeeks.org/java/clone-method-in-java-2/
+https://www.geeksforgeeks.org/java/reflection-in-java/
