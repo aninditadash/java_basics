@@ -468,7 +468,13 @@ public void methodWithFinalArguments(final int x) {
 ```
 ---
 
-### Immutable classes, Inner Classes, Immutable collections, Records, Sealed classes, Object Class, Anonymous classes
+### Enums in Java
+
+
+
+---
+
+### Immutable classes, Immutable collections and Records in Java
 
 **Immutable classes:** An immutable class is a blueprint for objects whose state cannot be changed after they are constructed and they are thread-safe. _Rules for Creating a Traditional Immutable Class:_ Declare the class `final` so subclasses cannot override methods and break immutability. Make all fields private and final so they can only be assigned once. Omit all setter methods (provide only getters). Perform defensive copies in the constructor if any field is a mutable object (like java.util.Date or a List) so external changes to the passed reference don't affect the object. Return defensive copies from getters for mutable fields so callers cannot mutate the internal state.
 
@@ -493,8 +499,6 @@ public final class Order {
  }
 }
 ```
-
----
 
 **Immutable Collections:** Java 9 introduced factory methods to easily create immutable collections, namely `List.of()`, `Set.of()`, and `Map.of()`. Any attempt to add (`add()`), remove (`remove()`), or modify (`put()`) elements in these collections after their creation will result in `UnsupportedOperationException`.  Use `List.copyOf()`, `Set.copyOf()`, or `Map.copyOf()` to create an immutable copy of an existing collection. Changes to the original collection will not affect the copy. Since their state cannot change, are thread-safe. 
 
@@ -521,8 +525,9 @@ public record User(String username, int age, List<String> permissions) {
     }
 }
 ```
-
 ---
+
+### Nested Classes in Java
 
 **Inner classes and Static Nested classes:** In Java, nested classes are divided into two categories: non-static nested classes (called Inner Classes) and static nested classes. Primary difference is whether the nested class holds an implicit reference to an instance of its enclosing outer class. _Rule of Thumb:_ Prefer a static nested class by default unless the nested class genuinely needs direct access to the enclosing instance's fields or methods. This avoids unnecessary memory overhead and prevents accidental memory leaks.
 
@@ -620,8 +625,6 @@ public class Main {
 }
 ```
 
----
-
 **Anonymous classes in Java:** anonymous class in Java is an inner class without a name and for which only a single object is created. Usecase: making an instance of an object with certain "extras" such as overriding methods of a class or interface, without having to actually subclass a class.
 An anonymous class can either extend one class or implement one interface, never both at the same time. Because the class has no name, we cannot write a constructor for it. We must use an instance initializer block { ... } if we need to setup logic. An anonymous class can access variables from its enclosing scope, provided any local variables it uses are final or effectively final (never reassigned after initialization). We cannot declare static initializers or member interfaces inside an anonymous class, and any static fields must be compile-time constants (`static` `final`). 
 
@@ -689,10 +692,9 @@ public class Main {
   }
 }
 ```
-
-
-
 ---
+
+### Sealed classes and Object Class in Java
 
 **Sealed Classes & Interfaces (Java 17+):** restrict which other classes or interfaces may extend or implement them. They provide a middle ground between completely open inheritance and locking a class down entirely with `final`, so we get explicit control over inheritance by restricting which classes or interfaces can extend or implement them. 
 
@@ -729,8 +731,6 @@ public non-sealed class BankTransfer implements PaymentMethod {
     public void process(double amount) { /* ... */ }
 }
 ```
-
----
 
 **Object Class in Java:** root of the class hierarchy in Java, every class in Java — whether built-in or user-defined — directly or indirectly inherits from `java.lang.Object`. _`Object` vs. `Objects`:_ `java.lang.Object` is the base class of all objects, whereas `java.util.Objects` (introduced in Java 7) is a utility class containing static helper methods like `Objects.equals()`, `Objects.hash()`, etc and `Objects.requireNonNull()` to avoid NullPointerException. Core Methods of the Object Class:
 
