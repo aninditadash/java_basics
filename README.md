@@ -468,7 +468,7 @@ public void methodWithFinalArguments(final int x) {
 ```
 ---
 
-### Immutable classes, Inner Classes, Immutable collections, Records, Sealed classes, Object Class
+### Immutable classes, Inner Classes, Immutable collections, Records, Sealed classes, Object Class, Anonymous classes
 
 **Immutable classes:** An immutable class is a blueprint for objects whose state cannot be changed after they are constructed and they are thread-safe. _Rules for Creating a Traditional Immutable Class:_ Declare the class `final` so subclasses cannot override methods and break immutability. Make all fields private and final so they can only be assigned once. Omit all setter methods (provide only getters). Perform defensive copies in the constructor if any field is a mutable object (like java.util.Date or a List) so external changes to the passed reference don't affect the object. Return defensive copies from getters for mutable fields so callers cannot mutate the internal state.
 
@@ -595,7 +595,7 @@ public class Test extends Outer.Inner {
 }
 ```
 
-IMPLEMENT Code example on Inner class: 
+IMPLEMENT Code example on Inner class from chatgpt and below ex: 
 
 ```java
 class Outer {
@@ -619,6 +619,77 @@ public class Main {
     }
 }
 ```
+
+---
+
+**Anonymous classes in Java:** anonymous class in Java is an inner class without a name and for which only a single object is created. Usecase: making an instance of an object with certain "extras" such as overriding methods of a class or interface, without having to actually subclass a class.
+An anonymous class can either extend one class or implement one interface, never both at the same time. Because the class has no name, we cannot write a constructor for it. We must use an instance initializer block { ... } if we need to setup logic. An anonymous class can access variables from its enclosing scope, provided any local variables it uses are final or effectively final (never reassigned after initialization). We cannot declare static initializers or member interfaces inside an anonymous class, and any static fields must be compile-time constants (`static` `final`). 
+
+_Anonymous Classes vs. Lambda Expressions:_ Since Java 8, lambda expressions have largely replaced anonymous classes for single-method interfaces (functional interfaces) because they are much shorter. However, you still need an anonymous class when: extending an abstract or concrete class (lambdas only work with interfaces), implementing an interface with two or more abstract methods, need to maintain state using instance fields inside the class.
+
+IMPLEMENT Code example on Anonymous class from chatgpt and below examples.
+
+```java
+interface Greeting {
+  void sayHello();
+}
+
+abstract class GreetingClass {
+  public abstract void sayHello();
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Declaring and instantiating an anonymous class from an interface
+        Greeting englishGreeting = new Greeting() {
+            @Override
+            public void sayHello() {
+                System.out.println("Hello!");
+            }
+        };
+        englishGreeting.sayHello();
+
+        GreetingClass spanishGreeting = new GreetingClass() {
+          @Override
+          public void sayHello() {
+            System.out.println("Hola!");
+          }
+        };
+        spanishGreeting.sayHello();
+    }
+}
+```
+
+```java
+public class Main {
+    public static void main(String[] args) throws InterruptedException
+    {
+      Runnable r = new Runnable() {
+        @Override
+        public void run() {
+          System.out.println("Child Thread 1");
+        }
+      };
+
+      Thread t1 = new Thread(r);
+      t1.start();
+
+      Thread t2 = new Thread(new Runnable() {
+          @Override
+          public void run() {
+            System.out.println("Child Thread 2");
+          }
+      });
+      t2.start();
+
+      t1.join();
+      t2.join();
+
+      System.out.println("Main Thread");
+  }
+}
+```
+
 
 
 ---
@@ -658,6 +729,8 @@ public non-sealed class BankTransfer implements PaymentMethod {
     public void process(double amount) { /* ... */ }
 }
 ```
+
+---
 
 **Object Class in Java:** root of the class hierarchy in Java, every class in Java — whether built-in or user-defined — directly or indirectly inherits from `java.lang.Object`. _`Object` vs. `Objects`:_ `java.lang.Object` is the base class of all objects, whereas `java.util.Objects` (introduced in Java 7) is a utility class containing static helper methods like `Objects.equals()`, `Objects.hash()`, etc and `Objects.requireNonNull()` to avoid NullPointerException. Core Methods of the Object Class:
 
