@@ -319,9 +319,14 @@ public class ArmoredCar extends Car implements Floatable, Flyable {
 }
 ```
 
-**Tricky questions around Multiple Inheritance using interfaces:** 
+**Tricky questions around Multiple Inheritance using interfaces** 
 
+Two interfaces `A` and `B` and a interface `C` extends both and we have 3 scenarios:
+	- `A` and `B` both define `abstract` method `m1()`, which method will `C` inherit: Override the conflicting abstract methods with same abstract method or ignore it.
+	- `A` defines `abstract` method `m1()` and `B` defines `default` method `m1()`, which method will `C` inherit: Override the conflicting method with a default method and provide a new implementation or we can also call the `B`'s default method using `B.super.m1()`.
+	- Both interfaces `A` and `B` define `default` methods `m1()`, which method will `C` inherit: Override the conflicting method with a default method with new implementation or call one of the methods of the superinterfaces.
 
+One class `A` and interface `B` and a class `C` extends `A` and implements `B`. class `A` defines the concrete method `m1()` and interface `B` defines default method `m1()`, which method will `C` inherit: If a class inherits or declares a method, the methods with the same signature in the superinterfaces will be ignored.
 
 **Accessing superclass and subclass members:** If both superclass and subclass define a variable or method with the same name (instance variables), we can access it by prefixing the variable or method with the keywords `this` or `super` - `this` refers to the instance in which it's used and `super` refers to the parent class instance. In case of static variables and methods with the same name - we cant access a static member from the base class in the derived class using `super`, because static members belong to a class and not to instances. We can access it using the parent class name.
 
@@ -349,7 +354,7 @@ public class ArmoredCar extends Car {
 }
 ```
 
-**Object Type Casting in Java:** the process of converting an object reference of one type into another type within an inheritance hierarchy. Note that casting does not change the underlying object in memory; it only changes the type of the reference variable pointing to it. Two types of object casting: 
+**Object Type Casting and `instanceof` Pattern Matching (Java 16+) in Java:** the process of converting an object reference of one type into another type within an inheritance hierarchy. Note that casting does not change the underlying object in memory; it only changes the type of the reference variable pointing to it. Two types of object casting: 
 
 - Upcasting: converts a subclass (child) reference to a superclass (parent) reference. Java handles this implicitly without needing parentheses because a subclass _is-a_ type of its superclass. No access to methods specific to the child class; only methods defined in the parent class are accessible.
 - Downcasting: converts a superclass (parent) reference back to a subclass (child) reference. We must explicitly specify the target type in parentheses. Restores access to methods and fields unique to the subclass. If the underlying object is not actually an instance of the target subclass, Java throws a ClassCastException at runtime. Use `instanceof` operator to verify an object's actual type before downcasting to prevent this exception. Java 16+ introduced Pattern Matching for instanceof, which simplifies conditional type checking and casting and eliminates need for an explicit cast.
