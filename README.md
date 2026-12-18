@@ -354,7 +354,7 @@ public class ArmoredCar extends Car {
 }
 ```
 
-**Object Type Casting and `instanceof` Pattern Matching (Java 16+) in Java:** the process of converting an object reference of one type into another type within an inheritance hierarchy. Note that casting does not change the underlying object in memory; it only changes the type of the reference variable pointing to it. Two types of object casting: 
+**Object Type Casting and `instanceof` Pattern Matching (Java 16+):** the process of converting an object reference of one type into another type within an inheritance hierarchy. Note that casting does not change the underlying object in memory; it only changes the type of the reference variable pointing to it. Two types of object casting: 
 
 - Upcasting: converts a subclass (child) reference to a superclass (parent) reference. Java handles this implicitly without needing parentheses because a subclass _is-a_ type of its superclass. No access to methods specific to the child class; only methods defined in the parent class are accessible.
 - Downcasting: converts a superclass (parent) reference back to a subclass (child) reference. We must explicitly specify the target type in parentheses. Restores access to methods and fields unique to the subclass. If the underlying object is not actually an instance of the target subclass, Java throws a ClassCastException at runtime. Use `instanceof` operator to verify an object's actual type before downcasting to prevent this exception. Java 16+ introduced Pattern Matching for instanceof, which simplifies conditional type checking and casting and eliminates need for an explicit cast.
@@ -510,6 +510,13 @@ public class Main {
 
 
 IMPLEMENT Code example on Enums from chatgpt and from the practice examples:
+
+---
+
+### Functional Interfaces, Lambdas and Marker Interfaces in Java
+
+
+
 
 ---
 
