@@ -105,8 +105,6 @@ Static variables and static and instance methods are stored in `Method Area`/`Cl
 - long can be promoted to float or double
 - float can be promoted to double
 
-
-
 ```java
 void display(int a)          // Signature: display(int)
 void display(String b)       // Signature: display(String) -> Valid (different type)
@@ -471,7 +469,7 @@ public void methodWithFinalArguments(final int x) {
 
 ### Enums in Java (Java 5)
 
-An enum (short for enumeration) is a special data type used to define a fixed set of named constants. Instead of relying on raw numbers or strings, enums provide compile-time type safety and make code easier to read. Internally, Java compiles enums into full classes that implicitly extend `java.lang.Enum`. Like standard classes, enums can contain instance variables, private constructors, and methods. Enums cannot extend other classes or be subclassed, though they can implement interfaces. Each constant is a `public` `static` `final` instance created once when the enum loads, allowing safe comparison using `==`. Built-in Methods:
+An enum (short for enumeration) is a special data type used to define a fixed set of named constants. Instead of relying on raw numbers or strings, enums provide compile-time type safety and make code easier to read. Internally, Java compiles enums into full classes that implicitly extend `java.lang.Enum`. Like standard classes, enums can contain instance variables, private constructors, and methods. Enums cannot extend other classes or be subclassed, though they can implement interfaces. Each constant is a `public` `static` `final` instance created once when the enum loads, allowing safe comparison using `==`. Java enums natively support several classic Gang of Four design patterns, providing built-in thread safety, serialization protection, and clean polymorphism with minimal boilerplate. Built-in Methods:
 
 - `values()` — Returns an array of all enum constants in declaration order.
 - `valueOf(String name)` — Converts a matching string into its corresponding enum constant.
@@ -498,6 +496,13 @@ public class Main {
     }
 }
 ```
+
+**`EnumSet` and `EnumMap` for high-performance collections:** are specialized, ultra-fast collection implementations built for Java enums that outperform `HashSet` and `HashMap` in both speed and memory efficiency. Because all possible keys are known at compile time and mapped to integer ordinals, these collections skip hashing, collision resolution, and extra object wrappers.
+
+- EnumSet (Bit-Vector Implementation): implements `Set` interface and stores elements internally as a bit vector rather than a hash table. Operations like `add()`, `remove()`, and `contains()` have `O(1)` time complexity. Elements are always traversed in their natural enum declaration order. `EnumSet` has no public constructors, we can use static factory methods like `EnumSet.of()`, `EnumSet.allOf()`, or `EnumSet.noneOf()`.
+
+- EnumMap (Flat-Array Implementation): implements the `Map` interface and uses a flat internal `Object[]` array sized strictly to the number of constants in the enum. Instead of calling `hashCode()`, `EnumMap` uses `key.ordinal()` directly as the array index (`values[key.ordinal()]`). Because every enum constant has a unique ordinal, hash collisions are mathematically impossible, and the underlying array never needs to rehash or resize. Standard `HashMap` instances allocate a `Node` wrapper object for every key-value pair. `EnumMap` stores values directly in the array, saving substantial heap memory and reducing garbage collection pressure. `EnumMap` permits `null` values, `null` keys will throw `NullPointerException`.
+
 
 IMPLEMENT Code example on Enums from chatgpt and from the practice examples:
 
@@ -906,7 +911,7 @@ https://www.geeksforgeeks.org/java/reflection-in-java/
 
 ## Collections in Java
 
-### `EnumSet` and `EnumMap` for high-performance collections
+
 
 
 
