@@ -515,8 +515,35 @@ IMPLEMENT Code example on Enums from chatgpt and from the practice examples:
 
 ### Functional Interfaces, Lambdas and Marker Interfaces in Java
 
+**Marker interfaces:** A marker interface (also known as a tagging interface) is an empty interface in Java that contains no methods, fields, or constants. Its sole purpose is to attach metadata (or provide run-time type information about objects) to a class, signaling to the JVM or compiler that objects of that class should be granted special behavior or capabilities. At runtime, the JVM or application code checks whether an object implements the marker interface using the `instanceof` operator: If implemented. The system allows the special operation to proceed. If not implemented. The system restricts the operation or throws a runtime exception. Java has built-in marker interfaces, such as `Serializable`, `Cloneable`, and `Remote`. 
 
+Difference between Marker and Normal interfaces: Marker interfaces contains no methods or fields, identifies a capability or characteristic and does not require additional method implementations (Serializable, Cloneable). Normal interfaces can contain methods and constants, defines a behavioral contract and requires concrete implementing classes to implement unresolved abstract methods (Runnable, Comparable).
 
+```java
+// 1. Define an empty marker interface
+public interface Deletable {
+}
+
+// 2. Implement it on a target class
+class UserAccount implements Deletable {
+    String username = "alex_99";
+}
+
+// 3. Check for the marker at runtime
+public class SecurityManager {
+    public static void deleteRecord(Object obj) {
+        if (obj instanceof Deletable) {
+            System.out.println("Deletion permitted.");
+        } else {
+            throw new SecurityException("Object is not marked as Deletable.");
+        }
+    }
+}
+```
+
+- Serializable (`java.io`): Indicates that objects of the implementing class can be serialized (converted to bytestream) and deserialized (reconstructed from bytestream). Crucial for storing objects in files, transmitting them over networks, etc. Serialization widely used in JPA.
+- Cloneable (`java.lang`): Indicates that objects of the implementing class can be cloned using the `Object.clone()` method. If a class does not implement `Cloneable` and its `clone()` method is called, a `CloneNotSupportedException` is thrown.
+- Remote (`java.rmi`): Identifies an interface whose methods can be invoked from a remote JVM. This is fundamental for Java Remote Method Invocation (RMI), allowing objects in one JVM to call methods on objects in another JVM.
 
 ---
 
