@@ -513,7 +513,7 @@ IMPLEMENT Code example on Enums from chatgpt and from the practice examples:
 
 ---
 
-### Functional Interfaces, Lambdas and Marker Interfaces in Java
+### Marker Interfaces and Functional Interfaces in Java
 
 **Marker interfaces:** A marker interface (also known as a tagging interface) is an empty interface in Java that contains no methods, fields, or constants. Its sole purpose is to attach metadata (or provide run-time type information about objects) to a class, signaling to the JVM or compiler that objects of that class should be granted special behavior or capabilities. At runtime, the JVM or application code checks whether an object implements the marker interface using the `instanceof` operator: If implemented. The system allows the special operation to proceed. If not implemented. The system restricts the operation or throws a runtime exception. Java has built-in marker interfaces, such as `Serializable`, `Cloneable`, and `Remote`. 
 
@@ -544,6 +544,35 @@ public class SecurityManager {
 - Serializable (`java.io`): Indicates that objects of the implementing class can be serialized (converted to bytestream) and deserialized (reconstructed from bytestream). Crucial for storing objects in files, transmitting them over networks, etc. Serialization widely used in JPA.
 - Cloneable (`java.lang`): Indicates that objects of the implementing class can be cloned using the `Object.clone()` method. If a class does not implement `Cloneable` and its `clone()` method is called, a `CloneNotSupportedException` is thrown.
 - Remote (`java.rmi`): Identifies an interface whose methods can be invoked from a remote JVM. This is fundamental for Java Remote Method Invocation (RMI), allowing objects in one JVM to call methods on objects in another JVM.
+
+---
+**Functional Interfaces:** functional interface in Java is an interface that contains exactly one abstract method (also known as a Single Abstract Method or SAM interface). Introduced in Java 8, they provide the target types for lambda expressions and method references, making it useful for functional programming. It must have exactly one abstract method, excluding methods matching public methods of `Object`. It can contain any number of `default` or `static` methods without breaking the functional interface rule. It can extend another interface if the resulting interface has only one abstract method. `@FunctionalInterface` is an optional annotation tells the compiler to enforce the single-abstract-method rule and throws a compile-time error if we accidentally add a second abstract method. Types of Functional Interfaces: found under `java.util.function` package
+
+- Consumer (Accepts a value and performs an action without returning a result - `void accept(T t)`)
+- Predicate (Tests a condition and returns a boolean - `boolean test(T t)`)
+- Function (Converts an input value into a result - `R apply(T t)`)
+- Supplier (Provides a value without accepting an argument - `T get()`)
+
+```java
+@FunctionalInterface
+interface MathOperation {
+    int operate(int a, int b);
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Implementing the abstract method using a lambda expression
+        MathOperation addition = (a, b) -> a + b;
+        
+        System.out.println(addition.operate(5, 3)); // Output: 8
+
+		// Pass a lambda expression to Thread
+        new Thread(
+            () -> System.out.println("New thread created"))
+            .start();
+    }
+}
+```
 
 ---
 
@@ -829,6 +858,55 @@ public non-sealed class BankTransfer implements PaymentMethod {
 - Inheritance Breaking Symmetry: Using `instanceof` across an inheritance hierarchy can violate the `equals()` symmetry contract (`a.equals(b)` must equal `b.equals(a)`) because `parent.equals(child)` returns `true`, while `child.equals(parent)` returns `false`.
 
 **What happens if you override `equals()` without overriding `hashCode()`?** breaks the `Object` contract and causes subtle bugs in hash-based collections like `HashMap` and `HashSet`. Contract violation: If `a.equals(b)` is true, Java requires `a.hashCode()` == `b.hashCode()`. Leaving `hashCode()` as the default `Object.hashCode()` usually produces different integers for two distinct instances, even when `equals()` treats them as equal. Different buckets: Hash-based collections first use `hashCode()` to pick a bucket, and only then call `equals()` inside that bucket. Equal objects with different hash codes often land in different buckets, so `equals()` never even gets called between them. Consequences: Duplicate entries in `HashSet` - adding two equal objects can insert both if they hash to different buckets. Failed lookups in `HashMap` - Calling `map.get(key)` or `map.containsKey(key)` with a newly created equal key can return `null` or `false` because it searches the wrong bucket (Details - https://www.baeldung.com/java-equals-hashcode-contracts).
+
+
+## Functional programming (FP) in Java
+
+Functional programming (FP) in Java is a declarative programming style (from Java 8) — that treats computation as the evaluation of mathematical functions while avoiding state changes and mutable data. Instead of writing step-by-step instructions on how to mutate variables (imperative style), we describe what transformations we want to apply to the data.
+
+```java
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6);
+
+// 1. Imperative Style (mutates state, specifies "how")
+int sumImperative = 0;
+for (Integer n : numbers) {
+    if (n % 2 == 0) {
+        sumImperative += n * 2;
+    }
+}
+
+// 2. Functional Style (declarative pipeline, no mutable state)
+int sumFunctional = numbers.stream()
+        .filter(n -> n % 2 == 0)   // Predicate: keep even numbers
+        .mapToInt(n -> n * 2)      // Function: double each number
+        .sum(); 				   // Terminal operation: aggregate
+```
+
+
+### Core Principles of Functional Programming
+
+• Pure Functions: A function that always returns the same output for the same input and produces no side effects (e.g., modifying global variables, writing to disk, or mutating arguments).
+• Immutability: Data cannot be changed after it is created. Instead of modifying an existing object or array, you create a new copy with the updated values.
+• First-Class & Higher-Order Functions: Functions are treated like any other variable. They can be assigned to variables, passed as arguments to other functions (Higher-Order Functions), and returned from functions.
+• Function Composition: Combining two or more simple functions to build a more complex one, where the output of one function becomes the input of the next.
+• Declarative vs. Imperative: Focusing on what the program should accomplish (e.g., using map, filter, reduce) rather than how to do it step-by-step (e.g., for loops and mutating state).
+• Referential Transparency: An expression can be replaced with its corresponding value without changing the program's behavior—a direct result of pure functions and immutability.
+
+
+### Java Features
+
+Lambda expressions: a short block of code introduced in Java 8 that takes in parameters and returns a value, acting as an anonymous function. It allows you to treat functionality as a method argument or pass code as data without creating a separate class.
+
+• Functional interfaces. Interfaces with a single abstract method (SAM) annotated with @FunctionalInterface that serve as target types for lambdas. The java.util.function package provides built-in interfaces:• Function<T, R>: Accepts one argument of type T and produces a result of type R.
+• Predicate<T>: Accepts one argument and returns a boolean (used for filtering).
+• Consumer<T>: Accepts an argument and returns no result (performs an action).
+• Supplier<T>: Takes no arguments and returns a value.
+• Streams API. A pipeline (stream()) for processing sequences of elements declaratively using intermediate operations (filter, map, sorted) and terminal operations (collect, reduce, sum).
+• Method references. Shorthand syntax (e.g., String::toUpperCase) for lambdas that simply call an existing method.
+• Optional class. A container object used to represent the presence or absence of a value explicitly, helping avoid NullPointerException without imperative null checks.
+
+### Functional Techniques in Java
+
 
 
 ## **Java Development Environment** 
