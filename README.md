@@ -882,28 +882,40 @@ int sumFunctional = numbers.stream()
         .sum(); 				   // Terminal operation: aggregate
 ```
 
-
 ### Core Principles of Functional Programming
 
-• Pure Functions: A function that always returns the same output for the same input and produces no side effects (e.g., modifying global variables, writing to disk, or mutating arguments).
-• Immutability: Data cannot be changed after it is created. Instead of modifying an existing object or array, you create a new copy with the updated values.
-• First-Class & Higher-Order Functions: Functions are treated like any other variable. They can be assigned to variables, passed as arguments to other functions (Higher-Order Functions), and returned from functions.
-• Function Composition: Combining two or more simple functions to build a more complex one, where the output of one function becomes the input of the next.
-• Declarative vs. Imperative: Focusing on what the program should accomplish (e.g., using map, filter, reduce) rather than how to do it step-by-step (e.g., for loops and mutating state).
-• Referential Transparency: An expression can be replaced with its corresponding value without changing the program's behavior—a direct result of pure functions and immutability.
-
+- **Pure Functions:** A function that always returns the same output for the same input and produces no side effects (e.g., modifying global variables, writing to disk, or mutating arguments).
+- **Immutability:** Data cannot be changed after it is created. Instead of modifying an existing object or array, you create a new copy with the updated values.
+- **First-Class & Higher-Order Functions:** Functions are treated like any other variable. They can be assigned to variables, passed as arguments to other functions (Higher-Order Functions), and returned from functions.
+- **Function Composition:** Combining two or more simple functions to build a more complex one, where the output of one function becomes the input of the next.
+- **Declarative vs. Imperative:** Focusing on what the program should accomplish (e.g., using map, filter, reduce) rather than how to do it step-by-step (e.g., for loops and mutating state).
+- **Referential Transparency:** An expression can be replaced with its corresponding value without changing the program's behavior—a direct result of pure functions and immutability.
 
 ### Java Features
 
-Lambda expressions: a short block of code introduced in Java 8 that takes in parameters and returns a value, acting as an anonymous function. It allows you to treat functionality as a method argument or pass code as data without creating a separate class.
+**Lambda expressions:** short block of code introduced in Java 8 that takes in parameters and returns a value, acting as an anonymous function. It allows you to treat functionality as a method argument or pass code as data without creating a separate class. Exs - `() -> System.out.println("Hello")`, `x -> x * x`, `(a, b) -> a + b`. A lambda can access local variables from its enclosing method only if those variables are final or effectively final (their values never change after initialization).
 
-• Functional interfaces. Interfaces with a single abstract method (SAM) annotated with @FunctionalInterface that serve as target types for lambdas. The java.util.function package provides built-in interfaces:• Function<T, R>: Accepts one argument of type T and produces a result of type R.
-• Predicate<T>: Accepts one argument and returns a boolean (used for filtering).
-• Consumer<T>: Accepts an argument and returns no result (performs an action).
-• Supplier<T>: Takes no arguments and returns a value.
-• Streams API. A pipeline (stream()) for processing sequences of elements declaratively using intermediate operations (filter, map, sorted) and terminal operations (collect, reduce, sum).
-• Method references. Shorthand syntax (e.g., String::toUpperCase) for lambdas that simply call an existing method.
-• Optional class. A container object used to represent the presence or absence of a value explicitly, helping avoid NullPointerException without imperative null checks.
+**Functional interfaces:** Lambda expressions can only be used to implement functional interfaces. Instead of writing verbose anonymous inner classes, we can assign a lambda directly to the interface type.
+
+```java
+// Before Java 8 (Anonymous Inner Class)
+Runnable oldTask = new Runnable() {
+    @Override
+    public void run() {
+        System.out.println("Running task");
+    }
+};
+
+// Java 8+ (Lambda Expression)
+Runnable newTask = () -> System.out.println("Running task");
+newTask.run();
+```
+**Streams API:** A pipeline (`stream()`) for processing sequences of elements declaratively using intermediate operations (`filter`, `map`, `sorted`) and terminal operations (`collect`, `reduce`, `sum`).
+
+**Method references:** Shorthand syntax (e.g., `String::toUpperCase`) for lambdas that simply call an existing method. So, when a lambda simply calls an existing method, we can shorten it using `::` (e.g., `System.out::println` instead of `x -> System.out.println(x)`).
+
+**Optional class:** A container object used to represent the presence or absence of a value explicitly, helping avoid `NullPointerException` without imperative null checks.
+
 
 ### Functional Techniques in Java
 
