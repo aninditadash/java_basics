@@ -546,6 +546,7 @@ public class SecurityManager {
 - Remote (`java.rmi`): Identifies an interface whose methods can be invoked from a remote JVM. This is fundamental for Java Remote Method Invocation (RMI), allowing objects in one JVM to call methods on objects in another JVM.
 
 ---
+
 **Functional Interfaces:** functional interface in Java is an interface that contains exactly one abstract method (also known as a Single Abstract Method or SAM interface). Introduced in Java 8, they provide the target types for lambda expressions and method references, making it useful for functional programming. It must have exactly one abstract method, excluding methods matching public methods of `Object`. It can contain any number of `default` or `static` methods without breaking the functional interface rule. It can extend another interface if the resulting interface has only one abstract method. `@FunctionalInterface` is an optional annotation tells the compiler to enforce the single-abstract-method rule and throws a compile-time error if we accidentally add a second abstract method. Types of Functional Interfaces: found under `java.util.function` package
 
 - Consumer (Accepts a value and performs an action without returning a result - `void accept(T t)`)
@@ -891,6 +892,11 @@ int sumFunctional = numbers.stream()
 - **Declarative vs. Imperative:** Focusing on what the program should accomplish (e.g., using map, filter, reduce) rather than how to do it step-by-step (e.g., for loops and mutating state).
 - **Referential Transparency:** An expression can be replaced with its corresponding value without changing the program's behavior—a direct result of pure functions and immutability.
 
+**Function Composition vs Function Currying:** 
+
+
+
+
 ### Java Features
 
 - **Lambda expressions:** short block of code introduced in Java 8 that takes in parameters and returns a value, acting as an anonymous function. It allows you to treat functionality as a method argument or pass code as data without creating a separate class. Exs - `() -> System.out.println("Hello")`, `x -> x * x`, `(a, b) -> a + b`. A lambda can access local variables from its enclosing method only if those variables are final or effectively final (their values never change after initialization).
@@ -917,12 +923,8 @@ newTask.run();
 - **`Optional` class:** A container object used to represent the presence or absence of a value explicitly, helping avoid `NullPointerException` without imperative null checks.
 
 **Anonymous Inner classes vs Lambda expressions:** 
-- anonymous inner class without a name, can implement the interfaces with any number of abstract methods inside them, can be instantiated and can extend abstract and concrete classes, instance variables can be declared and `this` inside it always refer to the current inner class. memory inside heap will be allocated on demand whenever we create an object for it. 
-- lambda expression is a anonymous method without a name, can implement the interfaces which has only 1 abstract method (functional interface), cant be instantiated and cant extend abstract and concrete classes, only local variables can be declared and `this` inside it always refer to the outer enclosing class.
-
-
-### Functional Techniques in Java
-
+- anonymous inner class without a name, can implement the interfaces with any number of abstract methods inside them, can be instantiated and can extend abstract and concrete classes, instance variables can be declared and `this` inside it always refer to the current inner class, memory inside heap will be allocated on demand whenever we create an object for it. 
+- lambda expression is a anonymous method without a name, can implement the interfaces which has only 1 abstract method (functional interface), cant be instantiated and cant extend abstract and concrete classes, only local variables can be declared and `this` inside it always refer to the outer enclosing class, permanent memory (method area) will be allocated for it.
 
 
 ## **Java Development Environment** 
