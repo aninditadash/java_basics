@@ -893,9 +893,9 @@ int sumFunctional = numbers.stream()
 
 ### Java Features
 
-**Lambda expressions:** short block of code introduced in Java 8 that takes in parameters and returns a value, acting as an anonymous function. It allows you to treat functionality as a method argument or pass code as data without creating a separate class. Exs - `() -> System.out.println("Hello")`, `x -> x * x`, `(a, b) -> a + b`. A lambda can access local variables from its enclosing method only if those variables are final or effectively final (their values never change after initialization).
+- **Lambda expressions:** short block of code introduced in Java 8 that takes in parameters and returns a value, acting as an anonymous function. It allows you to treat functionality as a method argument or pass code as data without creating a separate class. Exs - `() -> System.out.println("Hello")`, `x -> x * x`, `(a, b) -> a + b`. A lambda can access local variables from its enclosing method only if those variables are final or effectively final (their values never change after initialization).
 
-**Functional interfaces:** Lambda expressions can only be used to implement functional interfaces. Instead of writing verbose anonymous inner classes, we can assign a lambda directly to the interface type.
+- **Functional interfaces:** Lambda expressions can only be used to implement functional interfaces. Instead of writing verbose anonymous inner classes, we can assign a lambda directly to the interface type.
 
 ```java
 // Before Java 8 (Anonymous Inner Class)
@@ -910,11 +910,15 @@ Runnable oldTask = new Runnable() {
 Runnable newTask = () -> System.out.println("Running task");
 newTask.run();
 ```
-**Streams API:** A pipeline (`stream()`) for processing sequences of elements declaratively using intermediate operations (`filter`, `map`, `sorted`) and terminal operations (`collect`, `reduce`, `sum`).
+- **Streams API:** A pipeline (`stream()`) for processing sequences of elements declaratively using intermediate operations (`filter`, `map`, `sorted`) and terminal operations (`collect`, `reduce`, `sum`).
 
-**Method references:** Shorthand syntax (e.g., `String::toUpperCase`) for lambdas that simply call an existing method. So, when a lambda simply calls an existing method, we can shorten it using `::` (e.g., `System.out::println` instead of `x -> System.out.println(x)`).
+- **Method references:** Shorthand syntax (e.g., `String::toUpperCase`) for lambdas that simply call an existing method. So, when a lambda simply calls an existing method, we can shorten it using `::` (e.g., `System.out::println` instead of `x -> System.out.println(x)`).
 
-**Optional class:** A container object used to represent the presence or absence of a value explicitly, helping avoid `NullPointerException` without imperative null checks.
+- **`Optional` class:** A container object used to represent the presence or absence of a value explicitly, helping avoid `NullPointerException` without imperative null checks.
+
+**Anonymous Inner classes vs Lambda expressions:** 
+- anonymous inner class without a name, can implement the interfaces with any number of abstract methods inside them, can be instantiated and can extend abstract and concrete classes, instance variables can be declared and `this` inside it always refer to the current inner class. memory inside heap will be allocated on demand whenever we create an object for it. 
+- lambda expression is a anonymous method without a name, can implement the interfaces which has only 1 abstract method (functional interface), cant be instantiated and cant extend abstract and concrete classes, only local variables can be declared and `this` inside it always refer to the outer enclosing class.
 
 
 ### Functional Techniques in Java
