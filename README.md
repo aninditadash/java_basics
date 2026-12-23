@@ -892,10 +892,11 @@ int sumFunctional = numbers.stream()
 - **Declarative vs. Imperative:** Focusing on what the program should accomplish (e.g., using map, filter, reduce) rather than how to do it step-by-step (e.g., for loops and mutating state).
 - **Referential Transparency:** An expression can be replaced with its corresponding value without changing the program's behavior—a direct result of pure functions and immutability.
 
-**Function Composition vs Function Currying:** 
+**Function Composition vs Function Currying:** Currying transforms how a single function takes its arguments (breaking a multi-argument function into a chain of single-argument functions). Composition combines multiple separate functions into a single new function (chaining outputs to inputs). Examples:
 
-
-
+- Function Currying (Breaking down arguments): Instead of calling `add(2, 3)`, currying lets you pass 2 first to create a specialized function, and pass 3 later.
+- Function Composition (Chaining functions): We take two independent functions (`multiplyByTwo` and `addOne`) and combine them so the output of the first feeds directly into the second.
+- Currying actually enables better function composition. Because composed functions expect to pass a single output into a single input, currying a multi-argument function down to a single-argument function allows it to fit seamlessly into a composition pipeline.
 
 ### Java Features
 
