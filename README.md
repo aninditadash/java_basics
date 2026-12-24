@@ -474,7 +474,7 @@ public void methodWithFinalArguments(final int x) {
 
 ### Enums in Java (Java 5)
 
-An enum (short for enumeration) is a special data type used to define a fixed set of named constants. Instead of relying on raw numbers or strings, enums provide compile-time type safety and make code easier to read. Internally, Java compiles enums into full classes that implicitly extend `java.lang.Enum`. Like standard classes, enums can contain instance variables, private constructors, and methods. Enums cannot extend other classes or be subclassed, though they can implement interfaces. Each constant is a `public` `static` `final` instance created once when the enum loads, allowing safe comparison using `==`. Java enums natively support several classic Gang of Four design patterns, providing built-in thread safety, serialization protection, and clean polymorphism with minimal boilerplate. Built-in Methods:
+An enum (short for enumeration) is a special data type used to define a fixed set of named constants. Instead of relying on raw numbers or strings, enums provide compile-time type safety and make code easier to read. Internally, Java compiles enums into full classes that implicitly extend `java.lang.Enum`. Like standard classes, enums can contain instance variables, private constructors, and methods. Enums cannot extend other classes or be subclassed, though they can implement interfaces. Each constant is a `public` `static` `final` instance created once when the enum loads, allowing safe comparison using `==`. Constructors in enums are `private` by default and we cannot change their accessibility to other types. Java enums natively support several classic Gang of Four design patterns, providing built-in thread safety, serialization protection, and clean polymorphism with minimal boilerplate. Built-in Methods:
 
 - `values()` — Returns an array of all enum constants in declaration order.
 - `valueOf(String name)` — Converts a matching string into its corresponding enum constant.
@@ -513,7 +513,7 @@ IMPLEMENT Code example on Enums from chatgpt and from the practice examples:
 
 ---
 
-### Marker Interfaces and Functional Interfaces in Java
+### Marker Interfaces in Java
 
 **Marker interfaces:** A marker interface (also known as a tagging interface) is an empty interface in Java that contains no methods, fields, or constants. Its sole purpose is to attach metadata (or provide run-time type information about objects) to a class, signaling to the JVM or compiler that objects of that class should be granted special behavior or capabilities. At runtime, the JVM or application code checks whether an object implements the marker interface using the `instanceof` operator: If implemented. The system allows the special operation to proceed. If not implemented. The system restricts the operation or throws a runtime exception. Java has built-in marker interfaces, such as `Serializable`, `Cloneable`, and `Remote`. 
 
@@ -547,33 +547,12 @@ public class SecurityManager {
 
 ---
 
-**Functional Interfaces:** functional interface in Java is an interface that contains exactly one abstract method (also known as a Single Abstract Method or SAM interface). Introduced in Java 8, they provide the target types for lambda expressions and method references, making it useful for functional programming. It must have exactly one abstract method, excluding methods matching public methods of `Object`. It can contain any number of `default` or `static` methods without breaking the functional interface rule. It can extend another interface if the resulting interface has only one abstract method. `@FunctionalInterface` is an optional annotation tells the compiler to enforce the single-abstract-method rule and throws a compile-time error if we accidentally add a second abstract method. Types of Functional Interfaces: found under `java.util.function` package
+### Annotations in Java
 
-- Consumer (Accepts a value and performs an action without returning a result - `void accept(T t)`)
-- Predicate (Tests a condition and returns a boolean - `boolean test(T t)`)
-- Function (Converts an input value into a result - `R apply(T t)`)
-- Supplier (Provides a value without accepting an argument - `T get()`)
 
-```java
-@FunctionalInterface
-interface MathOperation {
-    int operate(int a, int b);
-}
 
-public class Main {
-    public static void main(String[] args) {
-        // Implementing the abstract method using a lambda expression
-        MathOperation addition = (a, b) -> a + b;
-        
-        System.out.println(addition.operate(5, 3)); // Output: 8
 
-		// Pass a lambda expression to Thread
-        new Thread(
-            () -> System.out.println("New thread created"))
-            .start();
-    }
-}
-```
+
 
 ---
 
@@ -900,9 +879,36 @@ int sumFunctional = numbers.stream()
 
 ### Java Features
 
-- **Lambda expressions:** short block of code introduced in Java 8 that takes in parameters and returns a value, acting as an anonymous function. It allows you to treat functionality as a method argument or pass code as data without creating a separate class. Exs - `() -> System.out.println("Hello")`, `x -> x * x`, `(a, b) -> a + b`. A lambda can access local variables from its enclosing method only if those variables are final or effectively final (their values never change after initialization).
+**Lambda expressions (Java 8):** short block of code introduced in Java 8 that takes in parameters and returns a value, acting as an anonymous function. It allows you to treat functionality as a method argument or pass code as data without creating a separate class. Exs - `() -> System.out.println("Hello")`, `x -> x * x`, `(a, b) -> a + b`. A lambda can access local variables from its enclosing method only if those variables are final or effectively final (their values never change after initialization).
 
-- **Functional interfaces:** Lambda expressions can only be used to implement functional interfaces. Instead of writing verbose anonymous inner classes, we can assign a lambda directly to the interface type.
+**Functional Interfaces (Java 8):** interface that contains exactly one abstract method (also known as a Single Abstract Method or SAM interface). They provide the target types for lambda expressions and method references, making it useful for functional programming. Must have exactly one `abstract `method, excluding methods matching public methods of `Object` and can contain any number of `default` or `static` methods without breaking the functional interface rule. It can extend another interface if the resulting interface has only one abstract method. `@FunctionalInterface` is an optional annotation tells the compiler to enforce the single-abstract-method rule and throws a compile-time error if we accidentally add a second abstract method. Types of Functional Interfaces: found under `java.util.function` package
+
+- Consumer (Accepts a value and performs an action without returning a result - `void accept(T t)`)
+- Predicate (Tests a condition and returns a boolean - `boolean test(T t)`)
+- Function (Converts an input value into a result - `R apply(T t)`)
+- Supplier (Provides a value without accepting an argument - `T get()`)
+
+```java
+@FunctionalInterface
+interface MathOperation {
+    int operate(int a, int b);
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Implementing the abstract method using a lambda expression
+        MathOperation addition = (a, b) -> a + b;
+        
+        System.out.println(addition.operate(5, 3)); // Output: 8
+
+		// Pass a lambda expression to Thread
+        new Thread(
+            () -> System.out.println("New thread created"))
+            .start();
+    }
+}
+```
+Lambda expressions can only be used to implement functional interfaces. Instead of writing verbose anonymous inner classes, we can assign a lambda directly to the interface type.
 
 ```java
 // Before Java 8 (Anonymous Inner Class)
@@ -917,11 +923,19 @@ Runnable oldTask = new Runnable() {
 Runnable newTask = () -> System.out.println("Running task");
 newTask.run();
 ```
-- **Streams API:** A pipeline (`stream()`) for processing sequences of elements declaratively using intermediate operations (`filter`, `map`, `sorted`) and terminal operations (`collect`, `reduce`, `sum`).
 
-- **Method references:** Shorthand syntax (e.g., `String::toUpperCase`) for lambdas that simply call an existing method. So, when a lambda simply calls an existing method, we can shorten it using `::` (e.g., `System.out::println` instead of `x -> System.out.println(x)`).
+**Method references (Java 8):** a compact, readable shorthand for a lambda expression that only calls an existing method. It uses the double-colon operator (`::`) to pass a method by name wherever a functional interface is expected. 4 Types of Method References: 
 
-- **`Optional` class:** A container object used to represent the presence or absence of a value explicitly, helping avoid `NullPointerException` without imperative null checks.
+- Reference to a Static Method (`ClassName::staticMethod`) - `x -> Math.abs(x)` `Math::abs` (A static method reference refers to an existing static method of a class).
+- Reference to an Instance Method of a Particular Object (`objectRef::instanceMethod`) - `s -> System.out.println(s)` `System.out::println` (This type refers to an instance method of an existing object).
+- Reference to an Instance Method of an Arbitrary Object (`ClassName::instanceMethod`) - `s -> s.toLowerCase()` `String::toLowerCase` (This type uses a class name to reference an instance method. The receiver object is supplied when the functional interface method is invoked). 
+- Reference to a Constructor (`ClassName::new`) - `() -> new ArrayList<>()` `ArrayList::new` (A constructor reference creates an object when the corresponding functional interface method is invoked).
+
+CHECK THE EXAMPLES And update it in IntelliJ
+
+**`Optional` class:** A container object used to represent the presence or absence of a value explicitly, helping avoid `NullPointerException` without imperative null checks.
+
+**Streams API:** A pipeline (`stream()`) for processing sequences of elements declaratively using intermediate operations (`filter`, `map`, `sorted`) and terminal operations (`collect`, `reduce`, `sum`).
 
 **Anonymous Inner classes vs Lambda expressions:** 
 - anonymous inner class without a name, can implement the interfaces with any number of abstract methods inside them, can be instantiated and can extend abstract and concrete classes, instance variables can be declared and `this` inside it always refer to the current inner class, memory inside heap will be allocated on demand whenever we create an object for it. 
